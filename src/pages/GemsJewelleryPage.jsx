@@ -215,43 +215,44 @@ export default function GemsJewelleryPage() {
       <style>{motionCss}</style>
 
       {/* HERO */}
-      <section className="relative flex min-h-[480px] flex-col overflow-hidden bg-[#0F3D3A] md:min-h-[600px]">
-        {/* Local asset image - no Sanity hero image */}
-        <img
-          src={jewelleryHero}
-          alt="Vibgyor Equator fine jewellery collection"
-          className="absolute inset-0 h-full w-full object-cover object-center"
-        />
+      {/* HERO */}
+<section className="grid bg-[#0F3D3A] lg:grid-cols-[minmax(340px,36%)_1fr]">
+  {/* Image: shown in full, no overlay */}
+  <div className="order-1 aspect-video w-full overflow-hidden lg:order-2">
+    <img
+      src={jewelleryHero}
+      alt="Vibgyor Equator fine jewellery collection"
+      className="h-full w-full object-cover object-center"
+    />
+  </div>
 
-        {/* Image overlay */}
-        <div className="absolute inset-0 bg-gradient-to-r from-[#0F3D3A]/90 via-[#0F3D3A]/55 to-[#0F3D3A]/5" />
+  {/* Text panel */}
+  <div className="order-2 flex items-center px-[7%] py-12 lg:order-1 lg:px-12 lg:py-10 xl:px-16 xl:py-16">
+    <div className="max-w-[620px] text-left">
+      <p
+        className={`${BODY} jewellery-rise mb-5 text-[10px] font-semibold uppercase tracking-[0.22em] text-[#F5DABF]`}
+      >
+        A collection to treasure
+      </p>
 
-        <div className="relative z-10 flex flex-1 items-center px-[7%] py-16">
-          <div className="max-w-[620px] text-left">
-            <p
-              className={`${BODY} jewellery-rise mb-5 text-[10px] font-semibold uppercase tracking-[0.22em] text-[#F5DABF]`}
-            >
-              A collection to treasure
-            </p>
+      <h1
+        className={`${HEADING} jewellery-rise text-[clamp(2.4rem,3.8vw,4.25rem)] font-semibold leading-[1.12] text-white`}
+      >
+        Beauty in every
+        <br />
+        <span className="italic text-[#F5DABF]">detail.</span>
+      </h1>
 
-            <h1
-              className={`${HEADING} jewellery-rise text-[clamp(2.8rem,6.5vw,6rem)] font-semibold leading-[1.12] text-white`}
-            >
-              Beauty in every
-              <br />
-              <span className="italic text-[#F5DABF]">detail.</span>
-            </h1>
-
-            <a
-              href="#jewellery-catalogue"
-              className={`${BODY} jewellery-rise mt-7 inline-flex items-center gap-3 border border-white/75 px-6 py-3.5 text-[9px] font-semibold uppercase tracking-[0.18em] text-white transition-colors duration-300 hover:border-[#F5DABF] hover:bg-[#F5DABF] hover:text-[#0F3D3A]`}
-            >
-              Explore collection
-              <ArrowUpRight size={15} />
-            </a>
-          </div>
-        </div>
-      </section>
+      <a
+        href="#jewellery-catalogue"
+        className={`${BODY} jewellery-rise mt-7 inline-flex items-center gap-3 border border-white/75 px-6 py-3.5 text-[9px] font-semibold uppercase tracking-[0.18em] text-white transition-colors duration-300 hover:border-[#F5DABF] hover:bg-[#F5DABF] hover:text-[#0F3D3A]`}
+      >
+        Explore collection
+        <ArrowUpRight size={15} />
+      </a>
+    </div>
+  </div>
+</section>
 
       {/* EDITORIAL SECTION */}
       <section className="px-[5%] py-10 md:py-14">
