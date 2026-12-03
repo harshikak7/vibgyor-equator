@@ -5,7 +5,7 @@ import { useProducts } from "../hooks/useProducts";
 import { urlFor } from "../lib/imageUrl";
 import ClosingCta from "../components/ClosingCta";
 import Footer from "../components/Footer";
-import jewelleryHero from "../assets/hero img2.jpeg";
+import jewelleryHero from "../assets/jewellery.jpeg";
 
 const WHATSAPP_NUMBER = import.meta.env.VITE_WHATSAPP_NUMBER;
 const CATEGORY = "gems-jewellery";
