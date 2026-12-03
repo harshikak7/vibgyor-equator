@@ -1,8 +1,7 @@
 import React, { useRef } from "react";
 import { motion, useScroll, useTransform } from "framer-motion";
 import { ArrowUpRight } from "lucide-react";
-import FRAME_IMAGE from "../assets/custom-frame.jpeg";
-// const FRAME_IMAGE = "/images/custom-frame.jpeg";
+import FRAME_IMAGE from "../assets/frame.jpeg";
 
 const MESSAGE =
   "Hi! I'd love to create a custom frame for my banknote collection. Could you share the available options?";
