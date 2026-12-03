@@ -142,65 +142,66 @@ export default function CoinsPage() {
   return (
     <main className="bg-[#F7F1E3] pb-16">
       {/* INDIA FEATURE SECTION */}
-      <section className="px-4 pt-5 md:px-8 md:pt-7">
-        <motion.div
-          initial="hidden"
-          animate="show"
-          variants={fadeUp}
-          className="relative mx-auto flex min-h-[340px] max-w-[1500px] items-center overflow-hidden bg-[#0F3D3A] sm:min-h-[390px] md:min-h-[440px]"
-        >
-          {/* CUSTOM HERO IMAGE FROM SRC/ASSETS */}
-          <img
-            src={coinHeroFrame}
-            alt="India coin collection"
-            className="absolute inset-0 h-full w-full object-contain object-center"
-          />
+      {/* INDIA FEATURE SECTION */}
+<section className="px-4 pt-5 md:px-8 md:pt-7">
+  <motion.div
+    initial="hidden"
+    animate="show"
+    variants={fadeUp}
+    className="mx-auto grid max-w-[1500px] overflow-hidden bg-[#0F3D3A] lg:grid-cols-[minmax(320px,32%)_1fr]"
+  >
+    {/* Image: fills its column, no overlay */}
+    <div className="order-1 aspect-video w-full overflow-hidden lg:order-2">
+      <img
+        src={coinHeroFrame}
+        alt="India coin collection"
+        className="h-full w-full object-cover object-center"
+      />
+    </div>
 
-          {/* Image overlay */}
-          <div className="absolute inset-0 bg-gradient-to-r from-[#0F3D3A]/90 via-[#0F3D3A]/55 to-[#0F3D3A]/15" />
+    {/* Text panel */}
+    <div className="order-2 flex flex-col items-start justify-center px-6 py-10 sm:px-10 lg:order-1 lg:px-12 lg:py-10 xl:px-14">
+      <p className="mb-3 font-['Plus_Jakarta_Sans'] text-[10px] font-bold uppercase tracking-[0.25em] text-[#F5DABF] md:text-xs">
+        The Indian Collection
+      </p>
 
-          <div className="relative z-10 flex w-full max-w-3xl flex-col items-start px-6 py-12 sm:px-10 md:px-14 lg:px-16">
-            <p className="mb-3 font-['Plus_Jakarta_Sans'] text-[10px] font-bold uppercase tracking-[0.25em] text-[#F5DABF] md:text-xs">
-              The Indian Collection
-            </p>
+      <h1 className="font-['Cinzel'] text-4xl font-bold leading-[1.15] text-[#F5DABF] sm:text-5xl md:text-6xl">
+        India
+      </h1>
 
-            <h1 className="font-['Cinzel'] text-4xl font-bold leading-[1.15] text-[#F5DABF] sm:text-5xl md:text-6xl">
-              India
-            </h1>
+      <p className="mt-3 max-w-md font-['Plus_Jakarta_Sans'] text-xs leading-6 text-white/85 sm:text-sm md:text-base">
+        Explore a collection celebrating India's rich numismatic heritage,
+        history and craftsmanship.
+      </p>
 
-            <p className="mt-3 max-w-lg font-['Plus_Jakarta_Sans'] text-xs leading-6 text-white/85 sm:text-sm md:text-base">
-              Explore a collection celebrating India's rich
-              numismatic heritage, history and craftsmanship.
-            </p>
+      <button
+        type="button"
+        onClick={() =>
+          openWhatsApp(
+            "Hello Vibgyor Equator, I'm interested in your India coin collection. Could you please share more details?"
+          )
+        }
+        className="group mt-6 inline-flex items-center gap-5 bg-[#F5DABF] px-6 py-3.5 font-['Plus_Jakarta_Sans'] text-[10px] font-bold uppercase tracking-[0.14em] text-[#0F3D3A] transition-colors duration-300 hover:bg-white md:mt-7 md:px-7 md:py-4"
+      >
+        Enquire Now
+        <ArrowUpRight
+          size={16}
+          className="transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-1"
+        />
+      </button>
 
-            <button
-              type="button"
-              onClick={() =>
-                openWhatsApp(
-                  "Hello Vibgyor Equator, I'm interested in your India coin collection. Could you please share more details?"
-                )
-              }
-              className="group mt-6 inline-flex items-center gap-5 bg-[#F5DABF] px-6 py-3.5 font-['Plus_Jakarta_Sans'] text-[10px] font-bold uppercase tracking-[0.14em] text-[#0F3D3A] transition-colors duration-300 hover:bg-white md:mt-7 md:px-7 md:py-4"
-            >
-              Enquire Now
-              <ArrowUpRight
-                size={16}
-                className="transition-transform duration-300 group-hover:translate-x-1 group-hover:-translate-y-1"
-              />
-            </button>
-          </div>
-
-          {/* Collection label */}
-          <div className="absolute bottom-5 right-6 hidden text-right sm:block md:bottom-7 md:right-9">
-            <p className="font-['Plus_Jakarta_Sans'] text-[9px] font-semibold uppercase tracking-[0.2em] text-white/65">
-              VIBGYOR EQUATOR
-            </p>
-            <p className="mt-1 font-['Cinzel'] text-sm text-[#F5DABF]">
-              India Collection
-            </p>
-          </div>
-        </motion.div>
-      </section>
+      {/* Collection label, moved out of the image */}
+      <div className="mt-10 hidden lg:block">
+        <p className="font-['Plus_Jakarta_Sans'] text-[9px] font-semibold uppercase tracking-[0.2em] text-white/65">
+          VIBGYOR EQUATOR
+        </p>
+        <p className="mt-1 font-['Cinzel'] text-sm text-[#F5DABF]">
+          India Collection
+        </p>
+      </div>
+    </div>
+  </motion.div>
+</section>
 
       {/* OTHER COUNTRIES */}
       <section className="mx-auto max-w-[1500px] px-5 pt-12 md:px-10 md:pt-16">
