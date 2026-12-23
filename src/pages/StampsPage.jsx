@@ -1,5 +1,4 @@
-
-import React, { useMemo } from "react";
+import React, { useMemo, useState } from "react";
 import { ArrowDown, ArrowUpRight } from "lucide-react";
 import { useProducts } from "../hooks/useProducts";
 import { urlFor } from "../lib/imageUrl";
@@ -9,6 +8,34 @@ import Footer from "../components/Footer";
 const HEADING = "font-['Cinzel']";
 const BODY = "font-['Plus_Jakarta_Sans']";
 const WHATSAPP_NUMBER = import.meta.env.VITE_WHATSAPP_NUMBER;
+
+// Replace with your Google Drive folder link (sharing: "Anyone with the link")
+const DRIVE_LINK = "https://drive.google.com/drive/folders/YOUR_FOLDER_ID";
+
+// Number of stamps shown before the "View more" button
+const VISIBLE_STAMPS = 4;
+
+// Hero images: add files named hero-stamp-1, hero-stamp-2, hero-stamp-3
+// (jpg, jpeg, png or webp) to src/assets
+const heroFiles = import.meta.glob(
+  "../assets/hero-stamp-*.{jpg,jpeg,png,webp}",
+  { eager: true, import: "default" },
+);
+
+const findHeroImage = (number) =>
+  Object.entries(heroFiles).find(([path]) =>
+    path.includes(`hero-stamp-${number}.`),
+  )?.[1];
+
+// Order: left, right, front (centre)
+const HERO_SLOTS = [
+  { number: 1, position: "left-[4%] top-[12%] z-10 w-[36%] -rotate-[8deg]" },
+  { number: 2, position: "right-[4%] top-[15%] z-10 w-[36%] rotate-[8deg]" },
+  {
+    number: 3,
+    position: "left-[27%] top-[24%] z-20 w-[46%] -rotate-2",
+  },
+];
 
 function openWhatsApp(message) {
   const phone = (WHATSAPP_NUMBER || "").replace(/\D/g, "");
@@ -39,42 +66,43 @@ function sortProducts(items) {
   });
 }
 
-function StampFrame({ product, className = "" }) {
+// Cream paper with a perforated edge. edgeClass matches the section background.
+function StampFrame({ src, alt, edgeClass, imgClass = "", placeholder }) {
   return (
     <div
-      className={`relative isolate bg-[#F7F1E3] p-[9px] ${className}`}
-      style={{
-        backgroundImage:
-          "radial-gradient(circle, #F1E8D9 3.5px, transparent 4px)",
-        backgroundSize: "15px 8px",
-        backgroundPosition: "top left",
-        backgroundRepeat: "repeat-x",
-      }}
+      className={`border-[6px] border-dotted bg-[#F7F1E3] p-2 shadow-2xl ${edgeClass}`}
     >
-      <img
-        src={getImage(product, 700)}
-        alt={product.name}
-        loading="lazy"
-        className="block h-full w-full object-contain"
-      />
+      {src ? (
+        <img
+          src={src}
+          alt={alt}
+          className={`block h-auto w-full object-contain ${imgClass}`}
+        />
+      ) : (
+        <div
+          className={`${BODY} flex aspect-[4/5] items-center justify-center bg-[#EAE4D8] p-2 text-center text-[10px] text-[#0F3D3A]/60`}
+        >
+          {placeholder}
+        </div>
+      )}
     </div>
   );
 }
 
 function StampCard({ product }) {
   return (
-    <article className="group w-[190px] shrink-0 snap-start sm:w-[230px]">
-      <div className="aspect-[4/5] bg-[#EAE4D8] p-3">
+    <article className="group flex min-w-0 flex-col">
+      <div className="aspect-square bg-[#EAE4D8] p-3 sm:p-4">
         <img
           src={getImage(product)}
           alt={product.name}
           loading="lazy"
-          className="h-full w-full object-contain transition-transform duration-700 group-hover:scale-105"
+          className="h-full w-full object-contain drop-shadow-md transition-transform duration-500 group-hover:scale-105"
         />
       </div>
 
       <h3
-        className={`${HEADING} mt-3 text-xs font-medium leading-6 text-[#0F3D3A] sm:text-sm`}
+        className={`${HEADING} mt-3 flex-1 text-xs font-medium leading-6 text-[#0F3D3A] sm:text-sm`}
       >
         {product.name}
       </h3>
@@ -83,10 +111,10 @@ function StampCard({ product }) {
         type="button"
         onClick={() =>
           openWhatsApp(
-            `Hello Vibgyor Equator, I'm interested in the stamp "${product.name}". Could you please share more details?`
+            `Hello Vibgyor Equator, I'm interested in the stamp "${product.name}". Could you please share more details?`,
           )
         }
-        className={`${BODY} mt-3 inline-flex items-center gap-2 border border-[#0F3D3A] px-3 py-2 text-[9px] font-semibold uppercase tracking-[0.1em] text-[#0F3D3A] transition-colors duration-300 hover:bg-[#0F3D3A] hover:text-[#F5DABF] sm:px-4 sm:text-[10px]`}
+        className={`${BODY} mt-3 inline-flex items-center gap-2 self-start border border-[#0F3D3A] px-3 py-2 text-[9px] font-semibold uppercase tracking-[0.1em] text-[#0F3D3A] transition-colors duration-300 hover:bg-[#0F3D3A] hover:text-[#F5DABF] sm:px-4 sm:text-[10px]`}
       >
         Enquire Now
         <ArrowUpRight size={14} />
@@ -97,13 +125,10 @@ function StampCard({ product }) {
 
 function ProductSkeleton() {
   return (
-    <div className="flex gap-4 overflow-hidden">
+    <div className="grid grid-cols-2 gap-4 sm:gap-5 lg:grid-cols-4">
       {[1, 2, 3, 4].map((item) => (
-        <div
-          key={item}
-          className="w-[190px] shrink-0 animate-pulse sm:w-[230px]"
-        >
-          <div className="aspect-[4/5] bg-[#0F3D3A]/10" />
+        <div key={item} className="animate-pulse">
+          <div className="aspect-square bg-[#0F3D3A]/10" />
           <div className="mt-4 h-3 w-3/4 bg-[#0F3D3A]/10" />
           <div className="mt-3 h-8 w-28 bg-[#0F3D3A]/10" />
         </div>
@@ -114,6 +139,7 @@ function ProductSkeleton() {
 
 export default function StampsPage() {
   const { products = [], loading, error } = useProducts();
+  const [activeHeroStamp, setActiveHeroStamp] = useState(3);
 
   const stamps = useMemo(
     () =>
@@ -121,13 +147,13 @@ export default function StampsPage() {
         products.filter(
           (product) =>
             product.category === "stamps" &&
-            product.availability === "available"
-        )
+            product.availability === "available",
+        ),
       ),
-    [products]
+    [products],
   );
 
-  const heroStamps = stamps.slice(0, 5);
+  const visibleStamps = stamps.slice(0, VISIBLE_STAMPS);
   const historyStamps = stamps.slice(0, 2);
 
   const scrollToCollection = () => {
@@ -141,23 +167,8 @@ export default function StampsPage() {
       {/* HERO */}
       <section className="relative overflow-hidden bg-[#0F3D3A] px-[5%] py-9 text-[#F7F1E3] md:py-12">
         <div className="mx-auto max-w-[1300px]">
-          {/* HEADER */}
-          <div className="mb-7 flex items-center justify-between border-b border-white/15 pb-3">
-            <p
-              className={`${BODY} text-[9px] uppercase tracking-[0.2em] text-white/70`}
-            >
-              Vibgyor Equator / Philately
-            </p>
-
-            <p
-              className={`${BODY} hidden text-[9px] uppercase tracking-[0.16em] text-white/50 sm:block`}
-            >
-              The stamp collection
-            </p>
-          </div>
-
           {/* HERO CONTENT */}
-          <div className="grid items-center gap-7 md:grid-cols-[0.9fr_1.1fr] md:gap-10">
+          <div className="grid items-center gap-8 md:grid-cols-[0.8fr_1.2fr] md:gap-10">
             {/* TEXT */}
             <div className="order-2 md:order-1">
               <p
@@ -177,9 +188,9 @@ export default function StampsPage() {
               <p
                 className={`${BODY} mt-4 max-w-md text-[11px] leading-7 text-white/70`}
               >
-                Miniature expressions of history, culture and art.
-                Explore stamps that have travelled across the world,
-                carrying stories far beyond their borders.
+                Miniature expressions of history, culture and art. Explore
+                stamps that have travelled across the world, carrying stories
+                far beyond their borders.
               </p>
 
               <button
@@ -193,106 +204,41 @@ export default function StampsPage() {
             </div>
 
             {/* STAMP COLLAGE */}
-            <div className="order-1 mx-auto flex h-[270px] w-full max-w-[470px] items-center justify-center sm:h-[340px] md:order-2">
-              <div className="relative h-full w-full">
-                {heroStamps[0] && (
-                  <div className="absolute left-[4%] top-[6%] w-[27%] rotate-[-9deg] shadow-xl">
-                    <StampFrame product={heroStamps[0]} />
-                  </div>
-                )}
+            <div className="order-1 mx-auto w-full max-w-[620px] md:order-2">
+              <div className="relative my-3 h-[320px] sm:h-[440px] lg:h-[500px]">
+                {HERO_SLOTS.map(({ number, position }) => {
+                  const isActive = activeHeroStamp === number;
 
-                {heroStamps[1] && (
-                  <div className="absolute right-[6%] top-[10%] w-[27%] rotate-[8deg] shadow-xl">
-                    <StampFrame product={heroStamps[1]} />
-                  </div>
-                )}
-
-                {heroStamps[2] && (
-                  <div className="absolute left-[35%] top-[22%] z-10 w-[34%] rotate-[-2deg] shadow-2xl">
-                    <StampFrame product={heroStamps[2]} />
-                  </div>
-                )}
-
-                {heroStamps[3] && (
-                  <div className="absolute bottom-[6%] left-[10%] w-[27%] rotate-[7deg] shadow-xl">
-                    <StampFrame product={heroStamps[3]} />
-                  </div>
-                )}
-
-                {heroStamps[4] && (
-                  <div className="absolute bottom-[4%] right-[8%] w-[27%] rotate-[-8deg] shadow-xl">
-                    <StampFrame product={heroStamps[4]} />
-                  </div>
-                )}
-
-                <p
-                  className={`${HEADING} absolute left-1/2 top-0 -translate-x-1/2 whitespace-nowrap text-base italic text-[#F5DABF] sm:text-xl`}
-                >
-                  Every stamp
-                </p>
-
-                <p
-                  className={`${HEADING} absolute bottom-0 left-1/2 -translate-x-1/2 whitespace-nowrap text-base italic text-[#F5DABF] sm:text-xl`}
-                >
-                  tells a story
-                </p>
+                  return (
+                    <div
+                      key={number}
+                      role="button"
+                      tabIndex={0}
+                      aria-pressed={isActive}
+                      aria-label={`Bring postage stamp ${number} to front`}
+                      onClick={() => setActiveHeroStamp(number)}
+                      onKeyDown={(e) => {
+                        if (e.key === "Enter" || e.key === " ") {
+                          e.preventDefault();
+                          setActiveHeroStamp(number);
+                        }
+                      }}
+                      className={`absolute cursor-pointer transition-all duration-300 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#F5DABF] ${position} ${
+                        isActive ? "z-30 scale-105" : "hover:scale-[1.02]"
+                      }`}
+                    >
+                      <StampFrame
+                        src={findHeroImage(number)}
+                        alt={`Featured postage stamp ${number}`}
+                        edgeClass="border-[#0F3D3A]"
+                        imgClass="max-h-[220px] sm:max-h-[310px] lg:max-h-[350px]"
+                        placeholder={`Add hero-stamp-${number} to src/assets`}
+                      />
+                    </div>
+                  );
+                })}
               </div>
             </div>
-          </div>
-        </div>
-      </section>
-
-      {/* HISTORY */}
-      <section className="bg-[#F1E8D9] px-[6%] py-9 md:py-12">
-        <div className="mx-auto grid max-w-[1200px] items-center gap-8 md:grid-cols-[0.9fr_1.1fr] md:gap-12">
-          {/* HISTORY TEXT */}
-          <div>
-            <p
-              className={`${BODY} mb-3 text-[9px] font-semibold uppercase tracking-[0.2em] text-[#6C151E]`}
-            >
-              A little history
-            </p>
-
-            <h2
-              className={`${HEADING} text-[clamp(2.3rem,4.5vw,4.3rem)] font-medium leading-[1.15] text-[#0F3D3A]`}
-            >
-              History
-              <br />
-              <span className="italic text-[#6C151E]">of stamps.</span>
-            </h2>
-
-            <p
-              className={`${BODY} mt-4 max-w-md text-[11px] leading-7 text-[#0F3D3A]/70`}
-            >
-              Introduced in 1840, the Penny Black transformed
-              postal communication by making prepaid postage
-              possible. What began as a practical innovation
-              soon became a canvas for art, culture and history.
-            </p>
-
-            <p
-              className={`${BODY} mt-3 max-w-md text-[11px] leading-7 text-[#0F3D3A]/70`}
-            >
-              Across generations and borders, stamps have
-              preserved moments, celebrated people and
-              captured the identity of nations in miniature.
-            </p>
-          </div>
-
-          {/* TWO STAMP IMAGES */}
-          <div className="mx-auto flex w-full max-w-[430px] items-center justify-center gap-5 sm:gap-8">
-            {historyStamps.map((product, index) => (
-              <div
-                key={product._id || product.name}
-                className={`w-[43%] ${
-                  index === 0
-                    ? "rotate-[-6deg]"
-                    : "translate-y-5 rotate-[6deg]"
-                }`}
-              >
-                <StampFrame product={product} className="shadow-xl" />
-              </div>
-            ))}
           </div>
         </div>
       </section>
@@ -304,46 +250,48 @@ export default function StampsPage() {
       >
         <div className="mx-auto max-w-[1400px]">
           {/* COLLECTION HEADER */}
-          <div className="mb-7 flex items-end justify-between gap-4">
-            <div>
-              <p
-                className={`${BODY} mb-2 text-[9px] font-semibold uppercase tracking-[0.2em] text-[#6C151E]`}
-              >
-                Explore
-              </p>
+          <div className="mb-7">
+            <p
+              className={`${BODY} mb-2 text-[9px] font-semibold uppercase tracking-[0.2em] text-[#6C151E]`}
+            >
+              Explore
+            </p>
 
-              <h2
-                className={`${HEADING} text-2xl font-semibold text-[#0F3D3A] md:text-4xl`}
-              >
-                The collection
-              </h2>
-            </div>
-
-            {!loading && stamps.length > 0 && (
-              <p
-                className={`${BODY} text-[9px] uppercase tracking-[0.12em] text-[#0F3D3A]/55`}
-              >
-                {stamps.length} pieces
-              </p>
-            )}
+            <h2
+              className={`${HEADING} text-2xl font-semibold text-[#0F3D3A] md:text-4xl`}
+            >
+              The collection
+            </h2>
           </div>
 
           {/* PRODUCTS */}
           {error ? (
             <p className={`${BODY} py-10 text-xs text-[#6C151E]`}>
-              We couldn't load the stamp collection. Please check your
-              Sanity connection and product data.
+              We couldn't load the stamp collection. Please check your Sanity
+              connection and product data.
             </p>
           ) : loading ? (
             <ProductSkeleton />
           ) : stamps.length > 0 ? (
-            <div className="flex snap-x snap-mandatory gap-4 overflow-x-auto pb-5 sm:gap-6">
-              {stamps.map((product) => (
-                <StampCard
-                  key={product._id || product.name}
-                  product={product}
-                />
-              ))}
+            <div className="flex flex-col gap-7 lg:flex-row lg:items-center">
+              <div className="grid flex-1 grid-cols-2 gap-4 sm:gap-5 lg:grid-cols-4">
+                {visibleStamps.map((product) => (
+                  <StampCard
+                    key={product._id || product.name}
+                    product={product}
+                  />
+                ))}
+              </div>
+
+              <a
+                href={DRIVE_LINK}
+                target="_blank"
+                rel="noopener noreferrer"
+                className={`${BODY} inline-flex shrink-0 items-center gap-3 self-center border border-[#0F3D3A] px-5 py-3 text-[10px] font-semibold uppercase tracking-[0.1em] text-[#0F3D3A] transition-colors duration-300 hover:bg-[#0F3D3A] hover:text-[#F5DABF]`}
+              >
+                View more
+                <ArrowUpRight size={15} />
+              </a>
             </div>
           ) : (
             <div className="py-12 text-center">
@@ -356,6 +304,63 @@ export default function StampsPage() {
               </p>
             </div>
           )}
+        </div>
+      </section>
+
+      {/* HISTORY */}
+      <section className="bg-[#F1E8D9] px-[6%] py-9 md:py-12">
+        <div className="mx-auto grid max-w-[1200px] items-center gap-8 md:grid-cols-[0.9fr_1.1fr] md:gap-12">
+          {/* HISTORY TEXT */}
+          <div>
+            <p
+              className={`${BODY} mb-3 text-[9px] font-semibold uppercase tracking-[0.2em] text-[#6C151E]`}
+            >
+              A little story
+            </p>
+
+            <h2
+              className={`${HEADING} text-[clamp(2.3rem,4.5vw,4.3rem)] font-medium leading-[1.15] text-[#0F3D3A]`}
+            >
+              Preserved
+              <br />
+              <span className="italic text-[#6C151E]">in stamps.</span>
+            </h2>
+
+            <p
+              className={`${BODY} mt-4 max-w-md text-[11px] leading-7 text-[#0F3D3A]/70`}
+            >
+              Some stories are too timeless to be forgotten. From the poetic
+              world of Jayadeva and Geetagovinda to the legendary tales of the
+              Mahabharata and Ramayana, Indian postage stamps capture centuries
+              of literature, art, mythology and cultural heritage.
+            </p>
+
+            <p
+              className={`${BODY} mt-3 max-w-md text-[11px] leading-7 text-[#0F3D3A]/70`}
+            >
+              More than postage, these miniature artworks preserve stories,
+              traditions and moments of history, bringing India's rich cultural
+              legacy into the hands of collectors. Every stamp tells a story.
+            </p>
+          </div>
+
+          {/* TWO STAMP IMAGES */}
+          <div className="mx-auto flex w-full max-w-[500px] items-center justify-center gap-5 sm:gap-8">
+            {historyStamps.map((product, index) => (
+              <div
+                key={product._id || product.name}
+                className={`w-[46%] ${
+                  index === 0 ? "-rotate-6" : "translate-y-5 rotate-6"
+                }`}
+              >
+                <StampFrame
+                  src={getImage(product, 700)}
+                  alt={product.name}
+                  edgeClass="border-[#F1E8D9]"
+                />
+              </div>
+            ))}
+          </div>
         </div>
       </section>
 

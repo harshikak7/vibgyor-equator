@@ -49,18 +49,20 @@ export const product = defineType({
       description: 'Select the type of jewellery this product belongs to.',
       type: 'string',
       options: {
-        list: [
-          { title: 'Jewellery Set', value: 'jewellery-set' },
-          { title: 'Ring', value: 'ring' },
-          { title: 'Pendant', value: 'pendant' },
-          { title: 'Necklace', value: 'necklace' },
-          { title: 'Bracelet', value: 'bracelet' },
-          { title: 'Earrings', value: 'earrings' },
-          { title: 'Ganesh Jewellery Set', value: 'ganesh-jewellery-set' },
-          { title: 'Crystal & Silver Pendant', value: 'crystal-silver-pendant' },
-        ],
-        layout: 'dropdown',
-      },
+  list: [
+    { title: 'Gemstones', value: 'gemstones' },
+    { title: 'Gemstone Jewellery', value: 'gemstone-jewellery' },
+    { title: 'God Jewellery', value: 'god-jewellery' },
+    { title: 'Beaded Jewellery', value: 'beaded-jewellery' },
+    { title: 'Jewellery Set', value: 'jewellery-set' },
+    { title: 'Ring', value: 'ring' },
+    { title: 'Pendant', value: 'pendant' },
+    { title: 'Silver Jewellery', value: 'silver-jewellery' },
+    { title: 'Bracelet', value: 'bracelet' },
+    { title: 'Earrings', value: 'earrings' },
+  ],
+  layout: 'dropdown',
+},
       hidden: ({ document }) => document?.category !== 'gems-jewellery',
       validation: (Rule) =>
         Rule.custom((value, context) => {

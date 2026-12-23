@@ -9,15 +9,13 @@ import coinHeroFrame from "../assets/coinpage.jpeg";
 
 const WHATSAPP_NUMBER = import.meta.env.VITE_WHATSAPP_NUMBER;
 
+const HEADING = "font-['Cinzel']";
+const BODY = "font-['Plus_Jakarta_Sans']";
 const EASE = [0.22, 1, 0.36, 1];
 
 const fadeUp = {
   hidden: { opacity: 0, y: 20 },
-  show: {
-    opacity: 1,
-    y: 0,
-    transition: { duration: 0.6, ease: EASE },
-  },
+  show: { opacity: 1, y: 0, transition: { duration: 0.6, ease: EASE } },
 };
 
 function openWhatsApp(message) {
@@ -35,88 +33,51 @@ function openWhatsApp(message) {
 export default function CoinsPage() {
   const { products = [], loading, error } = useProducts();
 
-  const coinProducts = useMemo(() => {
-    return products.filter(
-      (product) =>
-        product.category?.toLowerCase() === "coins" &&
-        typeof product.country === "string" &&
-        product.country.trim() !== ""
-    );
-  }, [products]);
-
   const countries = useMemo(() => {
-    const groupedCountries = new Map();
+    const grouped = new Map();
 
-    coinProducts.forEach((product) => {
-      const countryName = product.country.trim();
-      const countryKey = countryName.toLowerCase();
+    products.forEach((product) => {
+      if (product.category?.toLowerCase() !== "coins") return;
+      if (typeof product.country !== "string") return;
 
-      if (!groupedCountries.has(countryKey)) {
-        groupedCountries.set(countryKey, {
-          name: countryName,
-          products: [],
-        });
-      }
+      const name = product.country.trim();
+      if (!name) return;
 
-      groupedCountries.get(countryKey).products.push(product);
+      const key = name.toLowerCase();
+      if (!grouped.has(key)) grouped.set(key, { name, products: [] });
+      grouped.get(key).products.push(product);
     });
 
-    return Array.from(groupedCountries.values())
+    return Array.from(grouped.values())
       .map((country) => {
-        const sortedProducts = [...country.products].sort((a, b) => {
-          if (a.featured !== b.featured) {
-            return a.featured ? -1 : 1;
-          }
-
+        const sorted = [...country.products].sort((a, b) => {
+          if (a.featured !== b.featured) return a.featured ? -1 : 1;
           return (a.displayOrder ?? 999) - (b.displayOrder ?? 999);
         });
-
-        const imageProduct =
-          sortedProducts.find((product) => product.coverImage) ||
-          sortedProducts[0];
-
-        const yearProduct = sortedProducts.find(
-          (product) => product.year
-        );
+        const imageProduct = sorted.find((p) => p.coverImage) || sorted[0];
 
         return {
           name: country.name,
           image: imageProduct?.coverImage,
           productName: imageProduct?.name || "",
-          year: yearProduct?.year || "",
+          year: sorted.find((p) => p.year)?.year || "",
         };
       })
       .sort((a, b) => a.name.localeCompare(b.name));
-  }, [coinProducts]);
+  }, [products]);
 
-  const india = useMemo(
-    () =>
-      countries.find(
-        (country) => country.name.toLowerCase() === "india"
-      ),
-    [countries]
-  );
-
-  const otherCountries = useMemo(
-    () =>
-      countries.filter(
-        (country) => country.name.toLowerCase() !== "india"
-      ),
-    [countries]
+  const otherCountries = countries.filter(
+    (country) => country.name.toLowerCase() !== "india"
   );
 
   if (loading) {
     return (
-      <main className="min-h-screen bg-[#F7F1E3] px-5 py-16">
-        <div className="mx-auto max-w-[1400px] animate-pulse">
-          <div className="h-[360px] bg-[#0F3D3A]/10 md:h-[440px]" />
-          <div className="mt-12 h-8 w-64 bg-[#0F3D3A]/10" />
-          <div className="mt-8 grid grid-cols-2 gap-5 md:grid-cols-4">
-            {Array.from({ length: 8 }).map((_, index) => (
-              <div
-                key={index}
-                className="aspect-[4/4.5] bg-[#0F3D3A]/10"
-              />
+      <main className="min-h-screen bg-[#F7F1E3] px-5 py-8">
+        <div className="mx-auto max-w-[1300px] animate-pulse">
+          <div className="aspect-square bg-[#0F3D3A]/10 md:aspect-video" />
+          <div className="mt-10 grid grid-cols-2 gap-4 md:grid-cols-4">
+            {Array.from({ length: 4 }).map((_, i) => (
+              <div key={i} className="aspect-square bg-[#0F3D3A]/10" />
             ))}
           </div>
         </div>
@@ -128,10 +89,10 @@ export default function CoinsPage() {
     return (
       <main className="flex min-h-[60vh] items-center justify-center bg-[#F7F1E3] px-5 text-center">
         <div>
-          <h2 className="font-['Cinzel'] text-2xl font-semibold text-[#0F3D3A]">
+          <h2 className={`${HEADING} text-2xl font-semibold text-[#0F3D3A]`}>
             Unable to load coin collections
           </h2>
-          <p className="mt-3 font-['Plus_Jakarta_Sans'] text-sm text-[#0F3D3A]/65">
+          <p className={`${BODY} mt-3 text-base text-[#0F3D3A]/70`}>
             Please try again later.
           </p>
         </div>
@@ -141,84 +102,74 @@ export default function CoinsPage() {
 
   return (
     <main className="bg-[#F7F1E3] pb-16">
-      {/* INDIA FEATURE SECTION */}
-      {/* INDIA FEATURE SECTION */}
-<section className="px-4 pt-5 md:px-8 md:pt-7">
-  <motion.div
-    initial="hidden"
-    animate="show"
-    variants={fadeUp}
-    className="mx-auto grid max-w-[1500px] overflow-hidden bg-[#0F3D3A] lg:grid-cols-[minmax(320px,32%)_1fr]"
-  >
-    {/* Image: fills its column, no overlay */}
-    <div className="order-1 aspect-video w-full overflow-hidden lg:order-2">
-      <img
-        src={coinHeroFrame}
-        alt="India coin collection"
-        className="h-full w-full object-cover object-center"
-      />
-    </div>
+      {/* INDIA HERO */}
+      <section className="md:px-6 md:pt-6">
+        {/* Width is capped by screen height so the whole artwork stays visible */}
+        <div className="relative mx-auto lg:max-w-[min(1400px,calc((100vh-150px)*16/9))] lg:min-w-[960px]">
+          {/* Mobile: square crop on the map. Larger screens: full image */}
+          <motion.img
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            transition={{ duration: 1.2 }}
+            src={coinHeroFrame}
+            alt="Map of India made of Indian coins"
+            className="block aspect-square w-full object-cover object-right md:aspect-auto md:h-auto"
+          />
 
-    {/* Text panel */}
-    <div className="order-2 flex flex-col items-start justify-center px-6 py-10 sm:px-10 lg:order-1 lg:px-12 lg:py-10 xl:px-14">
-      <p className="mb-3 font-['Plus_Jakarta_Sans'] text-[10px] font-bold uppercase tracking-[0.25em] text-[#F5DABF] md:text-xs">
-        The Indian Collection
-      </p>
+          <motion.div
+            initial="hidden"
+            animate="show"
+            variants={fadeUp}
+            className="px-6 pt-7 text-center lg:absolute lg:inset-y-0 lg:left-0 lg:flex lg:w-[46%] lg:flex-col lg:items-start lg:justify-center lg:py-0 lg:pl-[6%] lg:pr-4 lg:text-left"
+          >
+            <h1
+              className={`${HEADING} text-6xl font-semibold leading-none text-[#0F3D3A] lg:text-[clamp(4rem,6.5vw,6.5rem)]`}
+            >
+              India
+            </h1>
 
-      <h1 className="font-['Cinzel'] text-4xl font-bold leading-[1.15] text-[#F5DABF] sm:text-5xl md:text-6xl">
-        India
-      </h1>
-
-      <p className="mt-3 max-w-md font-['Plus_Jakarta_Sans'] text-xs leading-6 text-white/85 sm:text-sm md:text-base">
-        Explore a collection celebrating India's rich numismatic heritage,
-        history and craftsmanship.
-      </p>
-
-      <button
-        type="button"
-        onClick={() =>
-          openWhatsApp(
-            "Hello Vibgyor Equator, I'm interested in your India coin collection. Could you please share more details?"
-          )
-        }
-        className="group mt-6 inline-flex items-center gap-5 bg-[#F5DABF] px-6 py-3.5 font-['Plus_Jakarta_Sans'] text-[10px] font-bold uppercase tracking-[0.14em] text-[#0F3D3A] transition-colors duration-300 hover:bg-white md:mt-7 md:px-7 md:py-4"
-      >
-        Enquire Now
-        <ArrowUpRight
-          size={16}
-          className="transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-1"
-        />
-      </button>
-
-      {/* Collection label, moved out of the image */}
-      <div className="mt-10 hidden lg:block">
-        <p className="font-['Plus_Jakarta_Sans'] text-[9px] font-semibold uppercase tracking-[0.2em] text-white/65">
-          VIBGYOR EQUATOR
-        </p>
-        <p className="mt-1 font-['Cinzel'] text-sm text-[#F5DABF]">
-          India Collection
-        </p>
-      </div>
-    </div>
-  </motion.div>
-</section>
-
-      {/* OTHER COUNTRIES */}
-      <section className="mx-auto max-w-[1500px] px-5 pt-12 md:px-10 md:pt-16">
-        <div className="mb-7 flex flex-col justify-between gap-3 border-b border-[#0F3D3A]/15 pb-5 md:mb-9 md:flex-row md:items-end">
-          <div>
-            <p className="mb-2 font-['Plus_Jakarta_Sans'] text-[10px] font-bold uppercase tracking-[0.25em] text-[#6C151E] md:text-xs">
-              Beyond India
+            <p
+              className={`${HEADING} mt-3 text-xl text-[#6C151E] lg:text-2xl`}
+            >
+              A nation in coins
             </p>
 
-            <h2 className="font-['Cinzel'] text-3xl font-bold leading-tight text-[#0F3D3A] sm:text-4xl md:text-5xl">
-              Explore by Country
-            </h2>
-          </div>
+            <p
+              className={`${BODY} mx-auto mt-4 max-w-sm text-base leading-7 text-[#0F3D3A]/85 lg:mx-0`}
+            >
+              Explore a collection celebrating India's rich numismatic
+              heritage, history and craftsmanship.
+            </p>
 
-          <p className="max-w-md font-['Plus_Jakarta_Sans'] text-xs leading-6 text-[#0F3D3A]/70 md:text-sm">
-            Discover coins from around the world, each reflecting
-            a unique history, culture and heritage.
+            <button
+              type="button"
+              onClick={() =>
+                openWhatsApp(
+                  "Hello Vibgyor Equator, I'm interested in your India coin collection. Could you please share more details?"
+                )
+              }
+              className={`${BODY} mt-6 inline-flex items-center gap-3 bg-[#6C151E] px-7 py-4 text-sm font-semibold text-[#F5DABF] transition-colors hover:bg-[#0F3D3A]`}
+            >
+              Enquire Now <ArrowUpRight size={17} />
+            </button>
+          </motion.div>
+        </div>
+      </section>
+
+      {/* OTHER COUNTRIES */}
+      <section className="mx-auto max-w-[1200px] px-4 pt-12 md:px-10 md:pt-16">
+        <div className="mb-7 flex flex-col justify-between gap-3 border-b border-[#0F3D3A]/15 pb-5 md:flex-row md:items-end">
+          <h2
+            className={`${HEADING} text-3xl font-bold leading-tight text-[#0F3D3A] md:text-4xl`}
+          >
+            Explore by Country
+          </h2>
+
+          <p
+            className={`${BODY} max-w-md text-base leading-7 text-[#0F3D3A]/80 md:text-sm`}
+          >
+            Discover coins from around the world, each reflecting a unique
+            history, culture and heritage.
           </p>
         </div>
 
@@ -226,91 +177,85 @@ export default function CoinsPage() {
           <motion.div
             variants={{
               hidden: {},
-              show: {
-                transition: { staggerChildren: 0.06 },
-              },
+              show: { transition: { staggerChildren: 0.06 } },
             }}
             initial="hidden"
             whileInView="show"
             viewport={{ once: true, amount: 0.08 }}
-            className="grid grid-cols-2 gap-x-4 gap-y-7 sm:gap-x-6 sm:gap-y-9 md:grid-cols-3 lg:grid-cols-4 lg:gap-x-7 lg:gap-y-10"
+            className="grid grid-cols-2 gap-x-3 gap-y-8 md:grid-cols-3 md:gap-x-6 lg:grid-cols-4"
           >
             {otherCountries.map((country) => (
               <motion.article
                 key={country.name}
                 variants={fadeUp}
-                className="group block min-w-0"
+                className="group flex min-w-0 flex-col"
               >
-                {/* Country image */}
-                <div className="relative aspect-[4/4.5] overflow-hidden bg-[#EDE6D8]">
+                <div className="aspect-square overflow-hidden bg-[#EDE6D8]">
                   {country.image ? (
                     <img
                       src={urlFor(country.image)
-                        .width(900)
+                        .width(700)
                         .auto("format")
                         .quality(88)
                         .url()}
                       alt={`${country.name} coin collection`}
                       loading="lazy"
-                      className="h-full w-full object-contain p-2 transition-transform duration-500 ease-out group-hover:scale-[1.03] sm:p-3"
+                      className="h-full w-full object-contain p-2 transition-transform duration-500 group-hover:scale-105"
                     />
                   ) : (
-                    <div className="flex h-full items-center justify-center font-['Plus_Jakarta_Sans'] text-xs text-[#0F3D3A]/45">
+                    <div
+                      className={`${BODY} flex h-full items-center justify-center text-sm text-[#0F3D3A]/60`}
+                    >
                       Image coming soon
                     </div>
                   )}
-
-                  {/* Hover overlay with WhatsApp enquiry */}
-                  <div className="absolute inset-0 flex items-end justify-between bg-gradient-to-t from-[#0F3D3A]/85 via-[#0F3D3A]/20 to-transparent p-3 opacity-0 transition-opacity duration-300 group-hover:opacity-100 group-focus-within:opacity-100 sm:p-5">
-                    <button
-                      type="button"
-                      onClick={() =>
-                        openWhatsApp(
-                          `Hello Vibgyor Equator, I'm interested in the ${country.name} coin collection. Could you please share more details?`
-                        )
-                      }
-                      className="inline-flex items-center gap-2 border border-[#F5DABF] bg-[#F5DABF] px-3 py-2.5 font-['Plus_Jakarta_Sans'] text-[9px] font-bold uppercase tracking-[0.12em] text-[#0F3D3A] transition-colors duration-300 hover:bg-white sm:px-4 sm:text-[10px]"
-                    >
-                      Enquire Now
-                      <ArrowUpRight size={15} />
-                    </button>
-                  </div>
                 </div>
 
-                {/* Country title and year */}
-                <div className="flex items-start justify-between gap-2 border-b border-[#0F3D3A]/20 pb-3 pt-3 sm:pt-4">
-                  <div className="min-w-0">
-                    <h3 className="font-['Cinzel'] text-sm font-bold leading-snug text-[#0F3D3A] transition-colors duration-300 group-hover:text-[#6C151E] sm:text-base md:text-lg">
-                      {country.name}
-                    </h3>
+                <div className="flex-1 pb-3 pt-3">
+                  <h3
+                    className={`${HEADING} text-lg font-bold leading-snug text-[#0F3D3A]`}
+                  >
+                    {country.name}
+                  </h3>
 
-                    {country.productName && (
-                      <p className="mt-1 font-['Plus_Jakarta_Sans'] text-[10px] font-medium text-[#0F3D3A]/60 sm:text-xs">
-                        {country.productName}
-                      </p>
-                    )}
-                  </div>
+                  {country.productName && (
+                    <p
+                      className={`${BODY} mt-1 text-sm leading-5 text-[#0F3D3A]/75`}
+                    >
+                      {country.productName}
+                    </p>
+                  )}
 
                   {country.year && (
-                    <span className="shrink-0 pt-1 font-['Plus_Jakarta_Sans'] text-[9px] font-semibold tracking-[0.08em] text-[#0F3D3A]/65 sm:text-[10px]">
+                    <p
+                      className={`${BODY} mt-1 text-sm font-semibold text-[#6C151E]`}
+                    >
                       {country.year}
-                    </span>
+                    </p>
                   )}
                 </div>
+
+                <button
+                  type="button"
+                  onClick={() =>
+                    openWhatsApp(
+                      `Hello Vibgyor Equator, I'm interested in the ${country.name} coin collection. Could you please share more details?`
+                    )
+                  }
+                  className={`${BODY} inline-flex w-full items-center justify-center gap-2 border border-[#0F3D3A] px-2 py-2.5 text-sm font-semibold text-[#0F3D3A] transition-colors hover:bg-[#0F3D3A] hover:text-[#F5DABF]`}
+                >
+                  Enquire Now <ArrowUpRight size={15} />
+                </button>
               </motion.article>
             ))}
           </motion.div>
         ) : (
-          <div className="py-12 text-center">
-            <h3 className="font-['Cinzel'] text-xl font-semibold text-[#0F3D3A]">
-              New collections are coming soon
-            </h3>
-
-            <p className="mx-auto mt-3 max-w-md font-['Plus_Jakarta_Sans'] text-sm leading-6 text-[#0F3D3A]/65">
-              We are currently adding more countries to our
-              coin catalogue. Please check back soon.
-            </p>
-          </div>
+          <p
+            className={`${BODY} py-12 text-center text-base text-[#0F3D3A]/70`}
+          >
+            We are adding more countries to our coin catalogue. Please check
+            back soon.
+          </p>
         )}
       </section>
     </main>

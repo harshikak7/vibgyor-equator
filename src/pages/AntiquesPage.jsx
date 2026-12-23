@@ -255,7 +255,40 @@ export default function AntiquesPage() {
         </div>
       </section>
 
-      {/* PAINTINGS */}
+      {/* HANDICRAFTS */}
+      <section
+        id="handicrafts"
+        className="scroll-mt-24 bg-[#F1E8D9] px-[6%] py-8 md:py-10"
+      >
+        <div className="mx-auto max-w-[1300px]">
+          <p className={`${BODY} mb-2 text-[9px] font-semibold uppercase tracking-[0.2em] text-[#6C151E]`}>
+            The craft collection / 01
+          </p>
+
+          <h2 className={`${HEADING} text-2xl font-semibold text-[#0F3D3A] md:text-3xl`}>
+            Handicrafts
+          </h2>
+
+          <p className={`${BODY} mb-7 mt-2 max-w-lg text-[11px] leading-6 text-[#0F3D3A]/65`}>
+            Discover handcrafted objects that bring together traditional
+            artistry and individual character.
+          </p>
+
+          {error ? (
+            <p className={`${BODY} py-8 text-xs text-[#6C151E]`}>
+              We couldn't load the antique collection. Please check your
+              Sanity connection and product data.
+            </p>
+          ) : (
+            <CollectionRow
+              products={handicrafts}
+              onEnquire={handleEnquiry}
+              loading={loading}
+            />
+          )}
+        </div>
+      </section>
+  {/* PAINTINGS */}
       <section
         id="paintings"
         className="scroll-mt-24 px-[6%] py-8 md:py-10"
@@ -263,7 +296,7 @@ export default function AntiquesPage() {
         <div className="mx-auto max-w-[1300px]">
           <div className="mb-6">
             <p className={`${BODY} mb-2 text-[9px] font-semibold uppercase tracking-[0.2em] text-[#6C151E]`}>
-              The art collection / 01
+              The art collection / 02
             </p>
 
             <h2 className={`${HEADING} text-2xl font-semibold text-[#0F3D3A] md:text-3xl`}>
@@ -314,41 +347,6 @@ export default function AntiquesPage() {
           )}
         </div>
       </section>
-
-      {/* HANDICRAFTS */}
-      <section
-        id="handicrafts"
-        className="scroll-mt-24 bg-[#F1E8D9] px-[6%] py-8 md:py-10"
-      >
-        <div className="mx-auto max-w-[1300px]">
-          <p className={`${BODY} mb-2 text-[9px] font-semibold uppercase tracking-[0.2em] text-[#6C151E]`}>
-            The craft collection / 02
-          </p>
-
-          <h2 className={`${HEADING} text-2xl font-semibold text-[#0F3D3A] md:text-3xl`}>
-            Handicrafts
-          </h2>
-
-          <p className={`${BODY} mb-7 mt-2 max-w-lg text-[11px] leading-6 text-[#0F3D3A]/65`}>
-            Discover handcrafted objects that bring together traditional
-            artistry and individual character.
-          </p>
-
-          {error ? (
-            <p className={`${BODY} py-8 text-xs text-[#6C151E]`}>
-              We couldn't load the antique collection. Please check your
-              Sanity connection and product data.
-            </p>
-          ) : (
-            <CollectionRow
-              products={handicrafts}
-              onEnquire={handleEnquiry}
-              loading={loading}
-            />
-          )}
-        </div>
-      </section>
-
       <ClosingCta />
       <Footer />
     </main>
