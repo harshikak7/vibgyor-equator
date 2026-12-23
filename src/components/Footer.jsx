@@ -17,7 +17,7 @@ const linkClass =
   "text-[#F5DABF]/75 transition-colors duration-300 hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#F5DABF]";
 
 const headingClass =
-  "mb-4 font-['Cinzel'] text-sm tracking-[0.12em] text-[#F5DABF]";
+  "mb-4 font-['Cinzel'] text-sm max-sm:text-[15px] tracking-[0.12em] text-[#F5DABF]";
 
 export default function Footer() {
   const year = new Date().getFullYear();
@@ -31,7 +31,7 @@ export default function Footer() {
             <p className="font-['Cinzel'] text-xl leading-snug text-[#F9E8D7]">
               Pieces with a story worth keeping.
             </p>
-            <p className="mt-4 text-xs leading-6 text-[#F5DABF]/70">
+            <p className="mt-4 text-xs max-sm:text-[13px] leading-6 text-[#F5DABF]/70">
               Gems, coins, banknotes, stamps and antiques, from Santacruz East,
               Mumbai.
             </p>
@@ -39,7 +39,7 @@ export default function Footer() {
 
           <nav aria-label="Collections">
             <h2 className={headingClass}>Collections</h2>
-            <ul className="space-y-3 text-xs">
+            <ul className="space-y-3 text-xs max-sm:text-[13px]">
               {COLLECTION_LINKS.map((item) => (
                 <li key={item.to}>
                   <Link to={item.to} className={linkClass}>
@@ -52,7 +52,7 @@ export default function Footer() {
 
           <nav aria-label="Explore">
             <h2 className={headingClass}>Explore</h2>
-            <ul className="space-y-3 text-xs">
+            <ul className="space-y-3 text-xs max-sm:text-[13px]">
               <li>
                 <a href="/#your-date" className={linkClass}>
                   Share your date
@@ -68,7 +68,7 @@ export default function Footer() {
 
           <div>
             <h2 className={headingClass}>Get in touch</h2>
-            <ul className="space-y-3 text-xs">
+            <ul className="space-y-3 text-xs max-sm:text-[13px]">
               <li>
                 <a href={`mailto:${BUSINESS_EMAIL}`} className={`${linkClass} break-all`}>
                   {BUSINESS_EMAIL}
@@ -104,7 +104,7 @@ export default function Footer() {
         </div>
 
         {/* Legal line */}
-        <div className="mt-14 flex flex-wrap items-center justify-between gap-3 border-t border-[#F5DABF]/20 pt-5 text-[11px] text-[#F5DABF]/55 md:mt-20">
+        <div className="mt-14 flex flex-wrap items-center justify-between gap-3 border-t border-[#F5DABF]/20 pt-5 text-[11px] max-sm:text-[13px] text-[#F5DABF]/55 md:mt-20">
           <p>© {year} Vibgyor Equator. All rights reserved.</p>
         </div>
       </div>

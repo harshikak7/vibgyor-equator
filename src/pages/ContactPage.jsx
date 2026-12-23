@@ -40,7 +40,7 @@ export default function ContactPage() {
             {/* INTRODUCTION */}
             <div>
               <p
-                className={`${BODY} mb-3 text-[9px] font-semibold uppercase tracking-[0.22em] text-[#6C151E] sm:mb-5`}
+                className={`${BODY} mb-3 text-[9px] max-sm:text-[11px] font-semibold uppercase tracking-[0.22em] text-[#6C151E] sm:mb-5`}
               >
                 Let's connect
               </p>
@@ -54,7 +54,7 @@ export default function ContactPage() {
               </h1>
 
               <p
-                className={`${BODY} mt-4 max-w-md text-[11px] leading-6 text-[#0F3D3A]/65 sm:mt-5 sm:text-xs sm:leading-7`}
+                className={`${BODY} mt-4 max-w-md text-[11px] max-sm:text-[13px] leading-6 text-[#0F3D3A]/65 sm:mt-5 sm:text-xs sm:leading-7`}
               >
                 Have a question about a piece, our collection or an enquiry?
                 We'd be happy to hear from you. Connect with us and let us
@@ -68,7 +68,7 @@ export default function ContactPage() {
               {/* FOUNDER */}
               <div className="border-t border-[#0F3D3A]/20 py-5 sm:py-7">
                 <p
-                  className={`${BODY} mb-2 text-[9px] font-semibold uppercase tracking-[0.2em] text-[#6C151E]`}
+                  className={`${BODY} mb-2 text-[9px] max-sm:text-[11px] font-semibold uppercase tracking-[0.2em] text-[#6C151E]`}
                 >
                   Founder
                 </p>
@@ -80,7 +80,7 @@ export default function ContactPage() {
                 </h2>
 
                 <p
-                  className={`${BODY} mt-2 max-w-sm text-[11px] leading-6 text-[#0F3D3A]/65 sm:mt-3 sm:text-xs`}
+                  className={`${BODY} mt-2 max-w-sm text-[11px] max-sm:text-[13px] leading-6 text-[#0F3D3A]/65 sm:mt-3 sm:text-xs`}
                 >
                   The vision behind Vibgyor Equator, bringing together
                   thoughtfully curated pieces and timeless finds.
@@ -90,7 +90,7 @@ export default function ContactPage() {
               {/* CO-FOUNDER */}
               <div className="border-t border-[#0F3D3A]/20 py-5 sm:py-7">
                 <p
-                  className={`${BODY} mb-2 text-[9px] font-semibold uppercase tracking-[0.16em] text-[#6C151E]`}
+                  className={`${BODY} mb-2 text-[9px] max-sm:text-[11px] font-semibold uppercase tracking-[0.16em] text-[#6C151E]`}
                 >
                   Co-Founder & Head of Communication
                 </p>
@@ -102,7 +102,7 @@ export default function ContactPage() {
                 </h2>
 
                 <p
-                  className={`${BODY} mt-2 max-w-sm text-[11px] leading-6 text-[#0F3D3A]/65 sm:mt-3 sm:text-xs`}
+                  className={`${BODY} mt-2 max-w-sm text-[11px] max-sm:text-[13px] leading-6 text-[#0F3D3A]/65 sm:mt-3 sm:text-xs`}
                 >
                   For enquiries, further information and assistance with
                   our collections, feel free to get in touch.
@@ -112,7 +112,7 @@ export default function ContactPage() {
                 <button
                   type="button"
                   onClick={openWhatsApp}
-                  className={`${BODY} mt-4 inline-flex items-center gap-2.5 border border-[#0F3D3A] bg-[#0F3D3A] px-4 py-3 text-[9px] font-semibold uppercase tracking-[0.12em] text-[#F5DABF] transition-all duration-300 hover:border-[#6C151E] hover:bg-[#6C151E] sm:mt-6 sm:gap-3 sm:px-6 sm:py-3.5`}
+                  className={`${BODY} mt-4 inline-flex items-center gap-2.5 border border-[#0F3D3A] bg-[#0F3D3A] px-4 py-3 text-[9px] max-sm:text-[11px] font-semibold uppercase tracking-[0.12em] text-[#F5DABF] transition-all duration-300 hover:border-[#6C151E] hover:bg-[#6C151E] sm:mt-6 sm:gap-3 sm:px-6 sm:py-3.5`}
                 >
                   <MessageCircle size={14} />
                   Contact via WhatsApp

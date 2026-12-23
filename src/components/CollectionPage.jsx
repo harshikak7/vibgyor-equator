@@ -91,7 +91,7 @@ export default function CollectionSection() {
 
           <motion.p
             variants={fadeUp}
-            className="mt-2 max-w-lg font-['Plus_Jakarta_Sans'] text-xs leading-6 text-[#0F3D3A]/65 md:text-sm"
+            className="mt-2 max-w-lg font-['Plus_Jakarta_Sans'] text-xs max-sm:text-[13px] leading-6 text-[#0F3D3A]/65 md:text-sm"
           >
             Discover distinctive pieces, each with a story worth keeping.
           </motion.p>
@@ -114,7 +114,7 @@ export default function CollectionSection() {
                 type="button"
                 onClick={() => setActiveCategory(category.value)}
                 aria-pressed={isActive}
-                className={`px-4 py-2.5 font-['Plus_Jakarta_Sans'] text-[10px] font-semibold uppercase tracking-[0.1em] transition-all duration-300 ${
+                className={`px-4 py-2.5 font-['Plus_Jakarta_Sans'] text-[10px] max-sm:text-[12px] font-semibold uppercase tracking-[0.1em] transition-all duration-300 ${
                   isActive
                     ? "bg-[#0F3D3A] text-[#F5DABF]"
                     : "border border-[#0F3D3A]/15 text-[#0F3D3A]/65 hover:border-[#6C151E] hover:text-[#6C151E]"
@@ -132,7 +132,7 @@ export default function CollectionSection() {
             value={activeCategory}
             onChange={(event) => setActiveCategory(event.target.value)}
             aria-label="Choose a collection"
-            className="w-full appearance-none border border-[#0F3D3A]/25 bg-[#F9E8D7] px-4 py-3 pr-10 font-['Plus_Jakarta_Sans'] text-[11px] font-semibold uppercase tracking-[0.1em] text-[#0F3D3A] outline-none focus:border-[#6C151E]"
+            className="w-full appearance-none border border-[#0F3D3A]/25 bg-[#F9E8D7] px-4 py-3 pr-10 font-['Plus_Jakarta_Sans'] text-[11px] max-sm:text-[13px] font-semibold uppercase tracking-[0.1em] text-[#0F3D3A] outline-none focus:border-[#6C151E]"
           >
             {categories.map((category) => (
               <option key={category.value} value={category.value}>
@@ -163,7 +163,7 @@ export default function CollectionSection() {
           </div>
         ) : error ? (
           <div className="py-12 text-center">
-            <p className="font-['Plus_Jakarta_Sans'] text-sm text-[#6C151E]">
+            <p className="font-['Plus_Jakarta_Sans'] text-sm max-sm:text-[15px] text-[#6C151E]">
               We couldn't load the collection right now. Please try again shortly.
             </p>
           </div>
@@ -182,7 +182,7 @@ export default function CollectionSection() {
                 variants={fadeUp}
                 className="group w-[145px] shrink-0 sm:w-[175px] lg:w-[190px] xl:w-[200px]"
               >
-                <div className="relative aspect-square overflow-hidden bg-[#EAE4D8]">
+                <div className="relative aspect-square overflow-hidden">
                   {product.coverImage ? (
                     <img
                       src={urlFor(product.coverImage)
@@ -196,7 +196,7 @@ export default function CollectionSection() {
                       className="h-full w-full object-contain p-2 transition-transform duration-700 ease-out group-hover:scale-105 sm:p-3"
                     />
                   ) : (
-                    <div className="flex h-full items-center justify-center font-['Plus_Jakarta_Sans'] text-xs text-[#0F3D3A]/40">
+                    <div className="flex h-full items-center justify-center font-['Plus_Jakarta_Sans'] text-xs max-sm:text-[13px] text-[#0F3D3A]/40">
                       Vibgyor Equator
                     </div>
                   )}
@@ -206,7 +206,7 @@ export default function CollectionSection() {
                     <button
                       type="button"
                       onClick={() => handleEnquiry(product)}
-                      className="flex w-full items-center justify-between bg-[#F5DABF] px-2.5 py-3 font-['Plus_Jakarta_Sans'] text-[8px] font-semibold uppercase tracking-[0.1em] text-[#0F3D3A] transition-colors hover:bg-white sm:text-[9px]"
+                      className="flex w-full items-center justify-between bg-[#F5DABF] px-2.5 py-3 font-['Plus_Jakarta_Sans'] text-[8px] max-sm:text-[10px] font-semibold uppercase tracking-[0.1em] text-[#0F3D3A] transition-colors hover:bg-white sm:text-[9px]"
                     >
                       <span>Enquire Now</span>
                       <ArrowUpRight size={14} />
@@ -215,18 +215,18 @@ export default function CollectionSection() {
                 </div>
 
                 <div className="pt-2.5">
-                  <h3 className="font-['Cinzel'] text-[11px] font-semibold leading-[1.5] text-[#0F3D3A] sm:text-xs">
+                  <h3 className="font-['Cinzel'] text-[11px] max-sm:text-[13px] font-semibold leading-[1.5] text-[#0F3D3A] sm:text-xs">
                     {product.name}
                   </h3>
 
                   {product.country && (
-                    <p className="mt-1 font-['Plus_Jakarta_Sans'] text-[8px] uppercase tracking-[0.08em] text-[#0F3D3A]/50 sm:text-[9px]">
+                    <p className="mt-1 font-['Plus_Jakarta_Sans'] text-[8px] max-sm:text-[10px] uppercase tracking-[0.08em] text-[#0F3D3A]/50 sm:text-[9px]">
                       {product.country}
                     </p>
                   )}
 
                   {product.year && (
-                    <p className="mt-1 font-['Plus_Jakarta_Sans'] text-[9px] text-[#0F3D3A]/60">
+                    <p className="mt-1 font-['Plus_Jakarta_Sans'] text-[9px] max-sm:text-[11px] text-[#0F3D3A]/60">
                       {product.year}
                     </p>
                   )}
@@ -241,7 +241,7 @@ export default function CollectionSection() {
             >
               <Link
                 to={selectedCategory?.link || "/gems-jewellery"}
-                className="group inline-flex items-center justify-center gap-2 border border-[#0F3D3A] px-4 py-3 font-['Plus_Jakarta_Sans'] text-[9px] font-semibold uppercase tracking-[0.1em] text-[#0F3D3A] transition-all duration-300 hover:bg-[#0F3D3A] hover:text-[#F5DABF]"
+                className="group inline-flex items-center justify-center gap-2 border border-[#0F3D3A] px-4 py-3 font-['Plus_Jakarta_Sans'] text-[9px] max-sm:text-[11px] font-semibold uppercase tracking-[0.1em] text-[#0F3D3A] transition-all duration-300 hover:bg-[#0F3D3A] hover:text-[#F5DABF]"
               >
                 <span>View More</span>
                 <ArrowUpRight
@@ -263,14 +263,14 @@ export default function CollectionSection() {
               Something special is on its way.
             </h3>
 
-            <p className="mt-2 max-w-sm font-['Plus_Jakarta_Sans'] text-xs leading-6 text-[#0F3D3A]/60">
+            <p className="mt-2 max-w-sm font-['Plus_Jakarta_Sans'] text-xs max-sm:text-[13px] leading-6 text-[#0F3D3A]/60">
               We're currently curating pieces for this collection. Please check
               back soon.
             </p>
 
             <Link
               to={selectedCategory?.link || "/gems-jewellery"}
-              className="mt-4 inline-flex items-center gap-2 border border-[#0F3D3A] px-4 py-3 font-['Plus_Jakarta_Sans'] text-[9px] font-semibold uppercase tracking-widest text-[#0F3D3A] transition-colors hover:bg-[#0F3D3A] hover:text-[#F5DABF]"
+              className="mt-4 inline-flex items-center gap-2 border border-[#0F3D3A] px-4 py-3 font-['Plus_Jakarta_Sans'] text-[9px] max-sm:text-[11px] font-semibold uppercase tracking-widest text-[#0F3D3A] transition-colors hover:bg-[#0F3D3A] hover:text-[#F5DABF]"
             >
               View More
               <ArrowUpRight size={14} />
@@ -279,7 +279,7 @@ export default function CollectionSection() {
         )}
 
         {!loading && featuredProducts.length > 2 && (
-          <p className="mt-3 text-right font-['Plus_Jakarta_Sans'] text-[8px] font-medium uppercase tracking-[0.15em] text-[#0F3D3A]/40">
+          <p className="mt-3 text-right font-['Plus_Jakarta_Sans'] text-[8px] max-sm:text-[10px] font-medium uppercase tracking-[0.15em] text-[#0F3D3A]/40">
             Scroll to explore <span aria-hidden="true">→</span>
           </p>
         )}

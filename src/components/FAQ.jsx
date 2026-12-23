@@ -69,7 +69,7 @@ export default function FAQ() {
               Still have a question?
             </h3>
 
-            <p className="mt-2 max-w-xs text-sm leading-7 text-[#0F3D3A]/70">
+            <p className="mt-2 max-w-xs text-sm max-sm:text-[15px] leading-7 text-[#0F3D3A]/70">
               Ask us directly. We usually reply on WhatsApp the same day.
             </p>
 
@@ -79,7 +79,7 @@ export default function FAQ() {
               rel="noopener noreferrer"
               className="group mt-5 inline-flex items-center gap-6 bg-[#6C151E] px-6 py-4 text-[#F5DABF] transition-colors duration-300 hover:bg-[#0F3D3A] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#6C151E]"
             >
-              <span className="text-[10px] font-semibold uppercase tracking-[0.16em]">
+              <span className="text-[10px] max-sm:text-[12px] font-semibold uppercase tracking-[0.16em]">
                 Ask on WhatsApp
               </span>
               <ArrowUpRight
@@ -113,7 +113,7 @@ export default function FAQ() {
                     aria-controls={panelId}
                     className="flex w-full items-center gap-4 px-5 py-5 text-left focus-visible:outline focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-[#6C151E] md:gap-6 md:px-6"
                   >
-                    <span className="w-6 shrink-0 font-['Cinzel'] text-sm text-[#6C151E]/60">
+                    <span className="w-6 shrink-0 font-['Cinzel'] text-sm max-sm:text-[15px] text-[#6C151E]/60">
                       {String(index + 1).padStart(2, "0")}
                     </span>
 
@@ -142,7 +142,7 @@ export default function FAQ() {
                       transition={{ duration: 0.4, ease: EASE }}
                       className="overflow-hidden"
                     >
-                      <p className="max-w-xl px-5 pb-6 pl-[3.75rem] text-sm leading-7 text-[#0F3D3A]/75 md:pl-[4.5rem] md:pr-6">
+                      <p className="max-w-xl px-5 pb-6 pl-[3.75rem] text-sm max-sm:text-[15px] leading-7 text-[#0F3D3A]/75 md:pl-[4.5rem] md:pr-6">
                         {item.answer}
                       </p>
                     </motion.div>

@@ -186,7 +186,7 @@ export default function GemsJewelleryPage() {
             </h1>
 
             <p
-              className={`${BODY} mx-auto mt-5 max-w-sm text-sm leading-7 text-[#0F3D3A]/75`}
+              className={`${BODY} mx-auto mt-5 max-w-sm text-sm max-sm:text-[15px] leading-7 text-[#0F3D3A]/75`}
             >
               Thoughtfully chosen gems and jewellery, each piece with a
               character of its own.
@@ -194,7 +194,7 @@ export default function GemsJewelleryPage() {
 
             <a
               href="#jewellery-catalogue"
-              className={`${BODY} mt-7 inline-flex items-center gap-3 bg-[#6C151E] px-7 py-4 text-xs font-medium text-[#F5DABF] transition-colors hover:bg-[#0F3D3A]`}
+              className={`${BODY} mt-7 inline-flex items-center gap-3 bg-[#6C151E] px-7 py-4 text-xs max-sm:text-[13px] font-medium text-[#F5DABF] transition-colors hover:bg-[#0F3D3A]`}
             >
               Explore collection <ArrowUpRight size={15} />
             </a>
@@ -272,7 +272,7 @@ export default function GemsJewelleryPage() {
                 type="button"
                 onClick={() => setActiveType(type)}
                 aria-pressed={activeType === type}
-                className={`${BODY}  border px-4 py-2 text-xs font-medium transition-colors ${
+                className={`${BODY}  border px-4 py-2 text-xs max-sm:text-[13px] font-medium transition-colors ${
                   activeType === type
                     ? "border-[#0F3D3A] bg-[#0F3D3A] text-[#F5DABF]"
                     : "border-[#0F3D3A]/25 text-[#0F3D3A] hover:border-[#6C151E]"
@@ -296,7 +296,7 @@ export default function GemsJewelleryPage() {
           </div>
 
           <div className="mb-5 flex items-center justify-between">
-            <p className={`${BODY} text-xs text-[#0F3D3A]/70`}>
+            <p className={`${BODY} text-xs max-sm:text-[13px] text-[#0F3D3A]/70`}>
               {displayed.length} pieces
             </p>
 
@@ -305,7 +305,7 @@ export default function GemsJewelleryPage() {
                 value={sortBy}
                 onChange={(e) => setSortBy(e.target.value)}
                 aria-label="Sort jewellery"
-                className={`${BODY} appearance-none border border-[#0F3D3A]/20 bg-transparent py-2 pl-3 pr-8 text-xs text-[#0F3D3A]`}
+                className={`${BODY} appearance-none border border-[#0F3D3A]/20 bg-transparent py-2 pl-3 pr-8 text-xs max-sm:text-[13px] text-[#0F3D3A]`}
               >
                 <option value="featured">Featured</option>
                 <option value="order">Collection order</option>
@@ -335,7 +335,7 @@ export default function GemsJewelleryPage() {
             </div>
           ) : (
             <p
-              className={`${BODY} py-14 text-center text-sm text-[#0F3D3A]/70`}
+              className={`${BODY} py-14 text-center text-sm max-sm:text-[15px] text-[#0F3D3A]/70`}
             >
               There are no available pieces right now. Please check back soon.
             </p>
@@ -352,31 +352,31 @@ export default function GemsJewelleryPage() {
 function ProductCard({ product, onEnquire }) {
   return (
     <article className="group flex h-full min-w-0 flex-col">
-      <div className="aspect-[4/5] overflow-hidden bg-[#EAE4D8]">
+      <div className="aspect-[4/5] overflow-hidden">
         {product.coverImage && (
           <img
             src={imageUrl(product)}
             alt={product.name}
             loading="lazy"
-            className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
+            className="h-full w-full object-contain transition-transform duration-700 group-hover:scale-105"
           />
         )}
       </div>
 
       <h3
-        className={`${HEADING} mt-3 text-sm font-semibold leading-6 text-[#0F3D3A]`}
+        className={`${HEADING} mt-3 text-sm max-sm:text-[15px] font-semibold leading-6 text-[#0F3D3A]`}
       >
         {product.name}
       </h3>
 
-      <p className={`${BODY} mb-3 mt-1 flex-1 text-xs text-[#6C151E]`}>
+      <p className={`${BODY} mb-3 mt-1 flex-1 text-xs max-sm:text-[13px] text-[#6C151E]`}>
         {formatType(product.jewelleryType) || "Fine Jewellery"}
       </p>
 
       <button
         type="button"
         onClick={() => onEnquire(product)}
-        className={`${BODY} inline-flex w-full items-center justify-center gap-2 border border-[#0F3D3A] px-2 py-2.5 text-xs font-semibold text-[#0F3D3A] transition-colors hover:bg-[#0F3D3A] hover:text-[#F5DABF]`}
+        className={`${BODY} inline-flex w-full items-center justify-center gap-2 border border-[#0F3D3A] px-2 py-2.5 text-xs max-sm:text-[13px] font-semibold text-[#0F3D3A] transition-colors hover:bg-[#0F3D3A] hover:text-[#F5DABF]`}
       >
         Enquire Now <ArrowUpRight size={14} />
       </button>

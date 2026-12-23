@@ -17,7 +17,7 @@ import StampsPage from "./pages/StampsPage.jsx";
 function PlaceholderPage({ title, description }) {
   return (
     <main className="min-h-[65vh] bg-[#F5DABF] px-[7%] py-24 text-center">
-      <p className="mb-5 text-[10px] tracking-[0.2em] text-[#6C151E]">
+      <p className="mb-5 text-[10px] max-sm:text-[12px] tracking-[0.2em] text-[#6C151E]">
         VIBGYOR EQUATOR
       </p>
 
@@ -25,7 +25,7 @@ function PlaceholderPage({ title, description }) {
         {title}
       </h1>
 
-      <p className="mx-auto max-w-lg font-['Plus_Jakarta_Sans'] text-sm leading-7 text-[#43534B]">
+      <p className="mx-auto max-w-lg font-['Plus_Jakarta_Sans'] text-sm max-sm:text-[15px] leading-7 text-[#43534B]">
         {description}
       </p>
     </main>

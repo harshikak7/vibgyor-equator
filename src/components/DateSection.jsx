@@ -14,9 +14,9 @@ const INITIAL_FORM = {
 
 // Shared styles
 const labelClass =
-  "mb-2 block text-[10px] font-semibold uppercase tracking-[0.18em] text-[#0F3D3A]/70";
+  "mb-2 block text-[10px] max-sm:text-[12px] font-semibold uppercase tracking-[0.18em] text-[#0F3D3A]/70";
 const inputClass =
-  "w-full border-b border-[#0F3D3A]/25 bg-transparent py-3 text-sm text-[#0F3D3A] outline-none transition-colors placeholder:text-[#0F3D3A]/35 focus:border-[#6C151E]";
+  "w-full border-b border-[#0F3D3A]/25 bg-transparent py-3 text-sm max-sm:text-[15px] text-[#0F3D3A] outline-none transition-colors placeholder:text-[#0F3D3A]/35 focus:border-[#6C151E]";
 
 // Builds YYYY-MM-DD and confirms it is a real calendar date
 function buildDate({ day, month, year }) {
@@ -134,7 +134,7 @@ export default function DateSection() {
       <div className="mx-auto grid max-w-6xl items-center gap-10 lg:grid-cols-[1fr_0.9fr] lg:gap-16">
         {/* Story */}
         <div className="max-w-xl">
-          {/* <p className="mb-4 text-[10px] font-semibold uppercase tracking-[0.24em] text-[#6C151E]">
+          {/* <p className="mb-4 text-[10px] max-sm:text-[12px] font-semibold uppercase tracking-[0.24em] text-[#6C151E]">
             A date with a story
           </p> */}
 
@@ -144,7 +144,7 @@ export default function DateSection() {
             <span className="italic text-[#6C151E]">your date?</span>
           </h2>
 
-          <p className="mt-5 max-w-md text-sm leading-7 text-[#0F3D3A]/75">
+          <p className="mt-5 max-w-md text-sm max-sm:text-[15px] leading-7 text-[#0F3D3A]/75">
             A birthday. An anniversary. The year everything changed. Some dates
             are worth holding on to. Tell us yours, and we'll explore whether we
             can find a banknote that shares it.
@@ -157,7 +157,7 @@ export default function DateSection() {
             <h3 className="font-['Cinzel'] text-xl text-[#0F3D3A]">
               Share your date
             </h3>
-            <p className="mt-1 text-xs text-[#0F3D3A]/60">
+            <p className="mt-1 text-xs max-sm:text-[13px] text-[#0F3D3A]/60">
               We'd love to hear the date that means something to you.
             </p>
           </div>
@@ -265,7 +265,7 @@ export default function DateSection() {
               />
             </div>
 
-            <p className="text-[11px] leading-5 text-[#0F3D3A]/55">
+            <p className="text-[11px] max-sm:text-[13px] leading-5 text-[#0F3D3A]/55">
               Your details will only be used to respond to this enquiry.
             </p>
 
@@ -273,7 +273,7 @@ export default function DateSection() {
             <button
               type="submit"
               disabled={status === "sending"}
-              className="flex w-full items-center justify-between bg-[#0F3D3A] px-5 py-4 text-[10px] font-semibold uppercase tracking-[0.16em] text-[#F5DABF] transition-colors hover:bg-[#6C151E] disabled:cursor-not-allowed disabled:opacity-60"
+              className="flex w-full items-center justify-between bg-[#0F3D3A] px-5 py-4 text-[10px] max-sm:text-[12px] font-semibold uppercase tracking-[0.16em] text-[#F5DABF] transition-colors hover:bg-[#6C151E] disabled:cursor-not-allowed disabled:opacity-60"
             >
               <span>
                 {status === "sending" ? "Sending enquiry..." : "Send date enquiry"}
@@ -285,7 +285,7 @@ export default function DateSection() {
             {message && (
               <p
                 role={status === "error" ? "alert" : "status"}
-                className={`text-xs leading-6 ${
+                className={`text-xs max-sm:text-[13px] leading-6 ${
                   status === "error" ? "text-[#6C151E]" : "text-[#0F3D3A]"
                 }`}
               >

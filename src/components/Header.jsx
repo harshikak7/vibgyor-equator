@@ -46,7 +46,7 @@ export default function Header() {
   return (
     <>
       {/* Announcement bar */}
-      <div className="flex min-h-[32px] items-center justify-between bg-[#0F3D3A] px-[7%] py-2 text-[9px] tracking-[0.13em] text-[#F5DABF] max-[720px]:px-[5%]">
+      <div className="flex min-h-[32px] items-center justify-between bg-[#0F3D3A] px-[7%] py-2 text-[9px] max-sm:text-[11px] tracking-[0.13em] text-[#F5DABF] max-[720px]:px-[5%]">
         <span>VIBGYOR EQUATOR</span>
 
         <span className="opacity-80 max-[520px]:hidden">
@@ -110,7 +110,7 @@ export default function Header() {
 
               {rareFindsOpen && (
                 <div className="absolute left-0 top-full z-50 w-[220px] border border-[#0F3D3A]/15 bg-[#F5DABF] py-3 shadow-xl">
-                  <p className="px-5 pb-2 text-[9px] font-semibold uppercase tracking-[0.17em] text-[#6C151E]">
+                  <p className="px-5 pb-2 text-[9px] max-sm:text-[11px] font-semibold uppercase tracking-[0.17em] text-[#6C151E]">
                     Explore rare finds
                   </p>
 

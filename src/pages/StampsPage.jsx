@@ -80,7 +80,7 @@ function StampFrame({ src, alt, edgeClass, imgClass = "", placeholder }) {
         />
       ) : (
         <div
-          className={`${BODY} flex aspect-[4/5] items-center justify-center bg-[#EAE4D8] p-2 text-center text-[10px] text-[#0F3D3A]/60`}
+          className={`${BODY} flex aspect-[4/5] items-center justify-center bg-[#EAE4D8] p-2 text-center text-[10px] max-sm:text-[12px] text-[#0F3D3A]/60`}
         >
           {placeholder}
         </div>
@@ -92,7 +92,7 @@ function StampFrame({ src, alt, edgeClass, imgClass = "", placeholder }) {
 function StampCard({ product }) {
   return (
     <article className="group flex min-w-0 flex-col">
-      <div className="aspect-square bg-[#EAE4D8] p-3 sm:p-4">
+      <div className="aspect-square p-3 sm:p-4">
         <img
           src={getImage(product)}
           alt={product.name}
@@ -102,7 +102,7 @@ function StampCard({ product }) {
       </div>
 
       <h3
-        className={`${HEADING} mt-3 flex-1 text-xs font-medium leading-6 text-[#0F3D3A] sm:text-sm`}
+        className={`${HEADING} mt-3 flex-1 text-xs max-sm:text-[13px] font-medium leading-6 text-[#0F3D3A] sm:text-sm`}
       >
         {product.name}
       </h3>
@@ -114,7 +114,7 @@ function StampCard({ product }) {
             `Hello Vibgyor Equator, I'm interested in the stamp "${product.name}". Could you please share more details?`,
           )
         }
-        className={`${BODY} mt-3 inline-flex items-center gap-2 self-start border border-[#0F3D3A] px-3 py-2 text-[9px] font-semibold uppercase tracking-[0.1em] text-[#0F3D3A] transition-colors duration-300 hover:bg-[#0F3D3A] hover:text-[#F5DABF] sm:px-4 sm:text-[10px]`}
+        className={`${BODY} mt-3 inline-flex items-center gap-2 self-start border border-[#0F3D3A] px-3 py-2 text-[9px] max-sm:text-[11px] font-semibold uppercase tracking-[0.1em] text-[#0F3D3A] transition-colors duration-300 hover:bg-[#0F3D3A] hover:text-[#F5DABF] sm:px-4 sm:text-[10px]`}
       >
         Enquire Now
         <ArrowUpRight size={14} />
@@ -172,7 +172,7 @@ export default function StampsPage() {
             {/* TEXT */}
             <div className="order-2 md:order-1">
               <p
-                className={`${BODY} mb-3 text-[9px] font-semibold uppercase tracking-[0.2em] text-[#F5DABF]`}
+                className={`${BODY} mb-3 text-[9px] max-sm:text-[11px] font-semibold uppercase tracking-[0.2em] text-[#F5DABF]`}
               >
                 Small pieces. Remarkable stories.
               </p>
@@ -186,7 +186,7 @@ export default function StampsPage() {
               </h1>
 
               <p
-                className={`${BODY} mt-4 max-w-md text-[11px] leading-7 text-white/70`}
+                className={`${BODY} mt-4 max-w-md text-[11px] max-sm:text-[13px] leading-7 text-white/70`}
               >
                 Miniature expressions of history, culture and art. Explore
                 stamps that have travelled across the world, carrying stories
@@ -196,7 +196,7 @@ export default function StampsPage() {
               <button
                 type="button"
                 onClick={scrollToCollection}
-                className={`${BODY} mt-6 inline-flex items-center gap-3 border border-[#F5DABF]/70 px-5 py-3 text-[9px] font-semibold uppercase tracking-[0.15em] text-[#F5DABF] transition-all duration-300 hover:bg-[#F5DABF] hover:text-[#0F3D3A]`}
+                className={`${BODY} mt-6 inline-flex items-center gap-3 border border-[#F5DABF]/70 px-5 py-3 text-[9px] max-sm:text-[11px] font-semibold uppercase tracking-[0.15em] text-[#F5DABF] transition-all duration-300 hover:bg-[#F5DABF] hover:text-[#0F3D3A]`}
               >
                 Explore collection
                 <ArrowDown size={14} />
@@ -252,7 +252,7 @@ export default function StampsPage() {
           {/* COLLECTION HEADER */}
           <div className="mb-7">
             <p
-              className={`${BODY} mb-2 text-[9px] font-semibold uppercase tracking-[0.2em] text-[#6C151E]`}
+              className={`${BODY} mb-2 text-[9px] max-sm:text-[11px] font-semibold uppercase tracking-[0.2em] text-[#6C151E]`}
             >
               Explore
             </p>
@@ -266,7 +266,7 @@ export default function StampsPage() {
 
           {/* PRODUCTS */}
           {error ? (
-            <p className={`${BODY} py-10 text-xs text-[#6C151E]`}>
+            <p className={`${BODY} py-10 text-xs max-sm:text-[13px] text-[#6C151E]`}>
               We couldn't load the stamp collection. Please check your Sanity
               connection and product data.
             </p>
@@ -287,7 +287,7 @@ export default function StampsPage() {
                 href={DRIVE_LINK}
                 target="_blank"
                 rel="noopener noreferrer"
-                className={`${BODY} inline-flex shrink-0 items-center gap-3 self-center border border-[#0F3D3A] px-5 py-3 text-[10px] font-semibold uppercase tracking-[0.1em] text-[#0F3D3A] transition-colors duration-300 hover:bg-[#0F3D3A] hover:text-[#F5DABF]`}
+                className={`${BODY} inline-flex shrink-0 items-center gap-3 self-center border border-[#0F3D3A] px-5 py-3 text-[10px] max-sm:text-[12px] font-semibold uppercase tracking-[0.1em] text-[#0F3D3A] transition-colors duration-300 hover:bg-[#0F3D3A] hover:text-[#F5DABF]`}
               >
                 View more
                 <ArrowUpRight size={15} />
@@ -299,7 +299,7 @@ export default function StampsPage() {
                 New pieces coming soon
               </h3>
 
-              <p className={`${BODY} mt-3 text-xs text-[#0F3D3A]/60`}>
+              <p className={`${BODY} mt-3 text-xs max-sm:text-[13px] text-[#0F3D3A]/60`}>
                 Our stamp collection will be updated soon.
               </p>
             </div>
@@ -313,7 +313,7 @@ export default function StampsPage() {
           {/* HISTORY TEXT */}
           <div>
             <p
-              className={`${BODY} mb-3 text-[9px] font-semibold uppercase tracking-[0.2em] text-[#6C151E]`}
+              className={`${BODY} mb-3 text-[9px] max-sm:text-[11px] font-semibold uppercase tracking-[0.2em] text-[#6C151E]`}
             >
               A little story
             </p>
@@ -327,7 +327,7 @@ export default function StampsPage() {
             </h2>
 
             <p
-              className={`${BODY} mt-4 max-w-md text-[11px] leading-7 text-[#0F3D3A]/70`}
+              className={`${BODY} mt-4 max-w-md text-[11px] max-sm:text-[13px] leading-7 text-[#0F3D3A]/70`}
             >
               Some stories are too timeless to be forgotten. From the poetic
               world of Jayadeva and Geetagovinda to the legendary tales of the
@@ -336,7 +336,7 @@ export default function StampsPage() {
             </p>
 
             <p
-              className={`${BODY} mt-3 max-w-md text-[11px] leading-7 text-[#0F3D3A]/70`}
+              className={`${BODY} mt-3 max-w-md text-[11px] max-sm:text-[13px] leading-7 text-[#0F3D3A]/70`}
             >
               More than postage, these miniature artworks preserve stories,
               traditions and moments of history, bringing India's rich cultural

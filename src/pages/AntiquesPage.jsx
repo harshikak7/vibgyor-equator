@@ -11,6 +11,13 @@ const WHATSAPP_NUMBER = import.meta.env.VITE_WHATSAPP_NUMBER;
 const HEADING = "font-['Cinzel']";
 const BODY = "font-['Plus_Jakarta_Sans']";
 
+// Order: left, right, front (centre) — same tap-to-front behaviour as Stamps hero
+const HERO_SLOTS = [
+  { index: 0, position: "left-[5%] top-[12%] z-10 w-[42%] rotate-[-8deg]" },
+  { index: 1, position: "right-[4%] top-[4%] z-10 w-[43%] rotate-[7deg]" },
+  { index: 2, position: "bottom-[4%] left-[28%] z-20 w-[44%] rotate-[-3deg]" },
+];
+
 function sortProducts(items) {
   return [...items].sort((a, b) => {
     if (a.featured !== b.featured) return a.featured ? -1 : 1;
@@ -32,7 +39,7 @@ function ProductCard({ product, onEnquire }) {
   return (
     <article className="group w-[220px] shrink-0 sm:w-[250px]">
       {/* PRODUCT IMAGE + HOVER ENQUIRY */}
-      <div className="relative aspect-[4/5] overflow-hidden bg-[#EAE4D8]">
+      <div className="relative aspect-[4/5] overflow-hidden">
         {product.coverImage ? (
           <img
             src={getImage(product)}
@@ -41,7 +48,7 @@ function ProductCard({ product, onEnquire }) {
             className="h-full w-full object-contain p-5 transition-transform duration-700 ease-out group-hover:scale-105"
           />
         ) : (
-          <div className={`${BODY} flex h-full items-center justify-center text-xs text-[#0F3D3A]/40`}>
+          <div className={`${BODY} flex h-full items-center justify-center text-xs max-sm:text-[13px] text-[#0F3D3A]/40`}>
             Vibgyor Equator
           </div>
         )}
@@ -51,7 +58,7 @@ function ProductCard({ product, onEnquire }) {
           <button
             type="button"
             onClick={() => onEnquire(product)}
-            className={`${BODY} inline-flex items-center gap-2 border border-white bg-[#F7F1E3] px-5 py-3 text-[9px] font-semibold uppercase tracking-[0.12em] text-[#0F3D3A] transition-colors duration-300 hover:bg-[#0F3D3A] hover:text-[#F5DABF]`}
+            className={`${BODY} inline-flex items-center gap-2 border border-white bg-[#F7F1E3] px-5 py-3 text-[9px] max-sm:text-[11px] font-semibold uppercase tracking-[0.12em] text-[#0F3D3A] transition-colors duration-300 hover:bg-[#0F3D3A] hover:text-[#F5DABF]`}
           >
             Enquire Now <ArrowUpRight size={13} />
           </button>
@@ -60,7 +67,7 @@ function ProductCard({ product, onEnquire }) {
 
       {/* PRODUCT DETAILS */}
       <div className="pt-3">
-        <h3 className={`${HEADING} text-xs font-semibold leading-6 text-[#0F3D3A]`}>
+        <h3 className={`${HEADING} text-xs max-sm:text-[13px] font-semibold leading-6 text-[#0F3D3A]`}>
           {product.name}
         </h3>
       </div>
@@ -74,7 +81,7 @@ function FilterButton({ active, onClick, children }) {
       type="button"
       onClick={onClick}
       aria-pressed={active}
-      className={`${BODY} whitespace-nowrap border px-4 py-2.5 text-[9px] font-semibold uppercase tracking-[0.1em] transition-all ${
+      className={`${BODY} whitespace-nowrap border px-4 py-2.5 text-[9px] max-sm:text-[11px] font-semibold uppercase tracking-[0.1em] transition-all ${
         active
           ? "border-[#0F3D3A] bg-[#0F3D3A] text-[#F5DABF]"
           : "border-[#0F3D3A]/20 text-[#0F3D3A]/65 hover:border-[#6C151E] hover:text-[#6C151E]"
@@ -88,7 +95,7 @@ function FilterButton({ active, onClick, children }) {
 function CollectionRow({ products, onEnquire, loading }) {
   if (loading) {
     return (
-      <p className={`${BODY} py-8 text-xs text-[#0F3D3A]/60`}>
+      <p className={`${BODY} py-8 text-xs max-sm:text-[13px] text-[#0F3D3A]/60`}>
         Loading collection...
       </p>
     );
@@ -96,7 +103,7 @@ function CollectionRow({ products, onEnquire, loading }) {
 
   if (!products.length) {
     return (
-      <p className={`${BODY} py-8 text-xs text-[#0F3D3A]/60`}>
+      <p className={`${BODY} py-8 text-xs max-sm:text-[13px] text-[#0F3D3A]/60`}>
         New pieces in this collection will be added soon.
       </p>
     );
@@ -117,6 +124,7 @@ export default function AntiquesPage() {
   const { products = [], loading, error } = useProducts();
 
   const [paintingFilter, setPaintingFilter] = useState("all");
+  const [activeHeroImage, setActiveHeroImage] = useState(2);
 
   const antiqueProducts = useMemo(
     () =>
@@ -185,7 +193,7 @@ export default function AntiquesPage() {
 
             {/* HERO TEXT */}
             <div className="relative z-10">
-              <p className={`${BODY} mb-5 text-[9px] font-semibold uppercase tracking-[0.22em] text-[#6C151E]`}>
+              <p className={`${BODY} mb-5 text-[9px] max-sm:text-[11px] font-semibold uppercase tracking-[0.22em] text-[#6C151E]`}>
                 A collection of timeless finds
               </p>
 
@@ -195,7 +203,7 @@ export default function AntiquesPage() {
                 through <span className="italic text-[#6C151E]">art.</span>
               </h1>
 
-              <p className={`${BODY} mt-6 max-w-[390px] text-[11px] leading-7 text-[#0F3D3A]/65`}>
+              <p className={`${BODY} mt-6 max-w-[390px] text-[11px] max-sm:text-[13px] leading-7 text-[#0F3D3A]/65`}>
                 Discover paintings and handcrafted pieces that celebrate
                 creativity, tradition and the beauty of detail.
               </p>
@@ -207,7 +215,7 @@ export default function AntiquesPage() {
                     behavior: "smooth",
                   })
                 }
-                className={`${BODY} mt-8 inline-flex items-center gap-3 bg-[#0F3D3A] px-6 py-3.5 text-[9px] font-semibold uppercase tracking-[0.15em] text-[#F5DABF] transition-colors hover:bg-[#6C151E]`}
+                className={`${BODY} mt-8 inline-flex items-center gap-3 bg-[#0F3D3A] px-6 py-3.5 text-[9px] max-sm:text-[11px] font-semibold uppercase tracking-[0.15em] text-[#F5DABF] transition-colors hover:bg-[#6C151E]`}
               >
                 Explore collections <ArrowDown size={14} />
               </button>
@@ -215,41 +223,40 @@ export default function AntiquesPage() {
 
             {/* HERO IMAGE COLLAGE */}
             <div className="relative mx-auto h-[320px] w-full max-w-[490px] sm:h-[390px]">
-              <div className="absolute left-[5%] top-[12%] w-[42%] rotate-[-8deg] bg-white p-2 pb-8 shadow-xl">
-                {heroImages[0] ? (
-                  <img
-                    src={getImage(heroImages[0], 600)}
-                    alt={heroImages[0].name}
-                    className="aspect-[4/5] w-full object-cover"
-                  />
-                ) : (
-                  <div className="aspect-[4/5] bg-[#EAE4D8]" />
-                )}
-              </div>
+              {HERO_SLOTS.map(({ index, position }) => {
+                const isActive = activeHeroImage === index;
+                const product = heroImages[index];
 
-              <div className="absolute right-[4%] top-[4%] w-[43%] rotate-[7deg] bg-white p-2 pb-8 shadow-xl">
-                {heroImages[1] ? (
-                  <img
-                    src={getImage(heroImages[1], 600)}
-                    alt={heroImages[1].name}
-                    className="aspect-[4/5] w-full object-cover"
-                  />
-                ) : (
-                  <div className="aspect-[4/5] bg-[#EAE4D8]" />
-                )}
-              </div>
-
-              <div className="absolute bottom-[4%] left-[28%] w-[44%] rotate-[-3deg] bg-white p-2 pb-8 shadow-xl">
-                {heroImages[2] ? (
-                  <img
-                    src={getImage(heroImages[2], 600)}
-                    alt={heroImages[2].name}
-                    className="aspect-[4/5] w-full object-cover"
-                  />
-                ) : (
-                  <div className="aspect-[4/5] bg-[#EAE4D8]" />
-                )}
-              </div>
+                return (
+                  <div
+                    key={index}
+                    role="button"
+                    tabIndex={0}
+                    aria-pressed={isActive}
+                    aria-label={`Bring image ${index + 1} to front`}
+                    onClick={() => setActiveHeroImage(index)}
+                    onKeyDown={(e) => {
+                      if (e.key === "Enter" || e.key === " ") {
+                        e.preventDefault();
+                        setActiveHeroImage(index);
+                      }
+                    }}
+                    className={`absolute cursor-pointer bg-white p-2 pb-8 shadow-xl transition-all duration-300 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#6C151E] ${position} ${
+                      isActive ? "z-30 scale-105" : "hover:scale-[1.02]"
+                    }`}
+                  >
+                    {product ? (
+                      <img
+                        src={getImage(product, 600)}
+                        alt={product.name}
+                        className="aspect-[4/5] w-full object-cover"
+                      />
+                    ) : (
+                      <div className="aspect-[4/5] bg-[#EAE4D8]" />
+                    )}
+                  </div>
+                );
+              })}
             </div>
           </div>
         </div>
@@ -261,7 +268,7 @@ export default function AntiquesPage() {
         className="scroll-mt-24 bg-[#F1E8D9] px-[6%] py-8 md:py-10"
       >
         <div className="mx-auto max-w-[1300px]">
-          <p className={`${BODY} mb-2 text-[9px] font-semibold uppercase tracking-[0.2em] text-[#6C151E]`}>
+          <p className={`${BODY} mb-2 text-[9px] max-sm:text-[11px] font-semibold uppercase tracking-[0.2em] text-[#6C151E]`}>
             The craft collection / 01
           </p>
 
@@ -269,13 +276,13 @@ export default function AntiquesPage() {
             Handicrafts
           </h2>
 
-          <p className={`${BODY} mb-7 mt-2 max-w-lg text-[11px] leading-6 text-[#0F3D3A]/65`}>
+          <p className={`${BODY} mb-7 mt-2 max-w-lg text-[11px] max-sm:text-[13px] leading-6 text-[#0F3D3A]/65`}>
             Discover handcrafted objects that bring together traditional
             artistry and individual character.
           </p>
 
           {error ? (
-            <p className={`${BODY} py-8 text-xs text-[#6C151E]`}>
+            <p className={`${BODY} py-8 text-xs max-sm:text-[13px] text-[#6C151E]`}>
               We couldn't load the antique collection. Please check your
               Sanity connection and product data.
             </p>
@@ -295,7 +302,7 @@ export default function AntiquesPage() {
       >
         <div className="mx-auto max-w-[1300px]">
           <div className="mb-6">
-            <p className={`${BODY} mb-2 text-[9px] font-semibold uppercase tracking-[0.2em] text-[#6C151E]`}>
+            <p className={`${BODY} mb-2 text-[9px] max-sm:text-[11px] font-semibold uppercase tracking-[0.2em] text-[#6C151E]`}>
               The art collection / 02
             </p>
 
@@ -303,7 +310,7 @@ export default function AntiquesPage() {
               Paintings
             </h2>
 
-            <p className={`${BODY} mt-2 max-w-lg text-[11px] leading-6 text-[#0F3D3A]/65`}>
+            <p className={`${BODY} mt-2 max-w-lg text-[11px] max-sm:text-[13px] leading-6 text-[#0F3D3A]/65`}>
               Explore distinctive works of art, from gemstone creations
               to paintings on cloth.
             </p>
@@ -334,7 +341,7 @@ export default function AntiquesPage() {
           </div>
 
           {error ? (
-            <p className={`${BODY} py-8 text-xs text-[#6C151E]`}>
+            <p className={`${BODY} py-8 text-xs max-sm:text-[13px] text-[#6C151E]`}>
               We couldn't load the antique collection. Please check your
               Sanity connection and product data.
             </p>

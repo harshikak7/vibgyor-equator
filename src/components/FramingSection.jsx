@@ -43,7 +43,7 @@ export default function FramingSection() {
       <div className="relative z-10 mx-auto flex max-w-2xl flex-col items-center">
         <motion.p
           {...rise(0)}
-          className="mb-3 text-[10px] font-semibold uppercase tracking-[0.24em] text-[#6C151E]"
+          className="mb-3 text-[10px] max-sm:text-[12px] font-semibold uppercase tracking-[0.24em] text-[#6C151E]"
         >
           Made for your collection
         </motion.p>
@@ -69,7 +69,7 @@ export default function FramingSection() {
         />
 
         <motion.div {...rise(0.1)} className="flex flex-col items-center">
-          <p className="mb-5 max-w-xs text-xs leading-6 text-[#0F3D3A]/70">
+          <p className="mb-5 max-w-xs text-xs max-sm:text-[13px] leading-6 text-[#0F3D3A]/70">
             Turn a special banknote into a keepsake you can pass on.
           </p>
 
@@ -79,7 +79,7 @@ export default function FramingSection() {
             rel="noopener noreferrer"
             className="group inline-flex items-center gap-6 bg-[#6C151E] px-6 py-4 text-[#F5DABF] transition-colors duration-300 hover:bg-[#0F3D3A]"
           >
-            <span className="text-[10px] font-semibold uppercase tracking-[0.18em]">
+            <span className="text-[10px] max-sm:text-[12px] font-semibold uppercase tracking-[0.18em]">
               Create your frame today
             </span>
             <ArrowUpRight

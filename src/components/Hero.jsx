@@ -45,7 +45,7 @@ export default function Hero() {
           variants={fadeUp}
           initial="hidden"
           animate="visible"
-          className="mb-5 text-[9px] font-semibold uppercase tracking-[0.2em] text-[#6C151E]"
+          className="mb-5 text-[9px] max-sm:text-[11px] font-semibold uppercase tracking-[0.2em] text-[#6C151E]"
         >
           VIBGYOR EQUATOR
         </motion.p> */}
@@ -81,7 +81,7 @@ export default function Hero() {
         >
           <Link
             to="/rare-finds/coins"
-            className="inline-flex items-center gap-3 bg-[#6C151E] px-6 py-4 text-[10px] tracking-wide text-[#F5DABF] transition-colors duration-300 hover:bg-[#0F3D3A]"
+            className="inline-flex items-center gap-3 bg-[#6C151E] px-6 py-4 text-[10px] max-sm:text-[12px] tracking-wide text-[#F5DABF] transition-colors duration-300 hover:bg-[#0F3D3A]"
           >
             Explore our collection
             <ArrowUpRight size={15} />
@@ -93,7 +93,7 @@ export default function Hero() {
           initial="hidden"
           animate="visible"
           transition={{ delay: 0.3 }}
-          className="mt-10 flex w-full max-w-[340px] items-center justify-between border-t border-[#0F3D3A]/25 pt-4 text-[8px] tracking-[0.13em] text-[#52645A] max-[650px]:mt-8"
+          className="mt-10 flex w-full max-w-[340px] items-center justify-between border-t border-[#0F3D3A]/25 pt-4 text-[8px] max-sm:text-[10px] tracking-[0.13em] text-[#52645A] max-[650px]:mt-8"
         >
           <span>19°04' N · 72°50' E</span>
           <span>MUMBAI, INDIA</span>
@@ -114,7 +114,7 @@ export default function Hero() {
         />
 
         <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/40 to-transparent px-5 pb-5 pt-16">
-          <span className="text-[8px] tracking-[0.17em] text-white">
+          <span className="text-[8px] max-sm:text-[10px] tracking-[0.17em] text-white">
             VIBGYOR EQUATOR · CURATED FINDS
           </span>
         </div>

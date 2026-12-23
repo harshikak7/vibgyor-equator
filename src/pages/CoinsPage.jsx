@@ -7,6 +7,22 @@ import { urlFor } from "../lib/imageUrl";
 
 import coinHeroFrame from "../assets/coinpage.jpeg";
 
+// Add to src/assets: coin-banner (2880x696) and coin-banner-mobile (1080x1080)
+const bannerFiles = import.meta.glob(
+  "../assets/coin-banner{,-mobile}.{jpg,jpeg,png,webp}",
+  { eager: true, import: "default" }
+);
+const findBanner = (name) =>
+  Object.entries(bannerFiles).find(([path]) =>
+    path.includes(`/${name}.`)
+  )?.[1];
+
+const wideBanner = findBanner("coin-banner");
+const mobileBanner = findBanner("coin-banner-mobile");
+
+// Set to true only if your Figma export already has the heading and text on it
+const TEXT_IN_IMAGE = false;
+
 const WHATSAPP_NUMBER = import.meta.env.VITE_WHATSAPP_NUMBER;
 
 const HEADING = "font-['Cinzel']";
@@ -103,58 +119,69 @@ export default function CoinsPage() {
   return (
     <main className="bg-[#F7F1E3] pb-16">
       {/* INDIA HERO */}
-      <section className="md:px-6 md:pt-6">
-        {/* Width is capped by screen height so the whole artwork stays visible */}
-        <div className="relative mx-auto lg:max-w-[min(1400px,calc((100vh-150px)*16/9))] lg:min-w-[960px]">
-          {/* Mobile: square crop on the map. Larger screens: full image */}
-          <motion.img
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            transition={{ duration: 1.2 }}
-            src={coinHeroFrame}
-            alt="Map of India made of Indian coins"
-            className="block aspect-square w-full object-cover object-right md:aspect-auto md:h-auto"
-          />
+     {/* HERO SECTION - Full Image, No Cropping */}
+<section className="px-4 pt-5 md:px-8 md:pt-7">
+  <motion.div
+    initial="hidden"
+    animate="show"
+    variants={fadeUp}
+    className="relative mx-auto max-w-[1400px] bg-[#0F3D3A]"
+  >
+    {/* Banner Image */}
+    <picture>
+      {mobileBanner && (
+        <source media="(max-width: 767px)" srcSet={mobileBanner} />
+      )}
+      <img
+        src={wideBanner || coinHeroFrame}
+        alt="India coin collection"
+        className="block h-auto w-full object-contain md:object-cover md:object-center"
+      />
+    </picture>
 
-          <motion.div
-            initial="hidden"
-            animate="show"
-            variants={fadeUp}
-            className="px-6 pt-7 text-center lg:absolute lg:inset-y-0 lg:left-0 lg:flex lg:w-[46%] lg:flex-col lg:items-start lg:justify-center lg:py-0 lg:pl-[6%] lg:pr-4 lg:text-left"
+    {/* Text Overlay (Desktop & Tablet) / Stacked Below on Mobile */}
+    <div className="relative bg-[#0F3D3A] px-6 py-8 text-center md:absolute md:inset-y-0 md:left-0 md:flex md:w-[56%] md:flex-col md:items-start md:justify-center md:bg-transparent md:px-12 md:py-0 md:text-left">
+      {!TEXT_IN_IMAGE && (
+        <>
+          <p
+            className={`${BODY} mb-2 text-[11px] font-bold uppercase tracking-[0.22em] text-[#F5DABF] md:text-xs md:text-[#6C151E]`}
           >
-            <h1
-              className={`${HEADING} text-6xl font-semibold leading-none text-[#0F3D3A] lg:text-[clamp(4rem,6.5vw,6.5rem)]`}
-            >
-              India
-            </h1>
+            The Indian Collection
+          </p>
 
-            <p
-              className={`${HEADING} mt-3 text-xl text-[#6C151E] lg:text-2xl`}
-            >
-              A nation in coins
-            </p>
+          <h1
+            className={`${HEADING} text-4xl font-bold leading-tight text-[#F5DABF] md:text-5xl md:text-[#0F3D3A] lg:text-6xl`}
+          >
+            India
+          </h1>
 
-            <p
-              className={`${BODY} mx-auto mt-4 max-w-sm text-base leading-7 text-[#0F3D3A]/85 lg:mx-0`}
-            >
-              Explore a collection celebrating India's rich numismatic
-              heritage, history and craftsmanship.
-            </p>
+          <p
+            className={`${BODY} mx-auto mt-3 max-w-md text-sm leading-6 text-white/85 md:mx-0 md:text-[15px] md:leading-6 md:text-[#0F3D3A]/80`}
+          >
+            Explore a collection celebrating India&apos;s rich numismatic
+            heritage, history and craftsmanship.
+          </p>
+        </>
+      )}
 
-            <button
-              type="button"
-              onClick={() =>
-                openWhatsApp(
-                  "Hello Vibgyor Equator, I'm interested in your India coin collection. Could you please share more details?"
-                )
-              }
-              className={`${BODY} mt-6 inline-flex items-center gap-3 bg-[#6C151E] px-7 py-4 text-sm font-semibold text-[#F5DABF] transition-colors hover:bg-[#0F3D3A]`}
-            >
-              Enquire Now <ArrowUpRight size={17} />
-            </button>
-          </motion.div>
-        </div>
-      </section>
+      <button
+        type="button"
+        onClick={() =>
+          openWhatsApp(
+            "Hello Vibgyor Equator, I'm interested in your India coin collection. Could you please share more details?"
+          )
+        }
+        className={`${BODY} group mt-5 inline-flex items-center gap-3.5 bg-[#F5DABF] px-6 py-3 text-xs font-bold uppercase tracking-[0.14em] text-[#0F3D3A] transition-colors duration-300 hover:bg-white md:mt-6 md:bg-[#0F3D3A] md:text-[#F5DABF] md:hover:bg-[#6C151E]`}
+      >
+        Enquire Now
+        <ArrowUpRight
+          size={16}
+          className="transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
+        />
+      </button>
+    </div>
+  </motion.div>
+</section>
 
       {/* OTHER COUNTRIES */}
       <section className="mx-auto max-w-[1200px] px-4 pt-12 md:px-10 md:pt-16">
